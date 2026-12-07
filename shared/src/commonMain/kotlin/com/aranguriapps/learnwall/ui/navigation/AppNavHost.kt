@@ -1,5 +1,10 @@
 package com.aranguriapps.learnwall.ui.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,13 +32,27 @@ import com.aranguriapps.learnwall.ui.screens.welcome.WelcomeScreen
 
 /** Bumped by the recall session so Today reloads its recall card and points. */
 private const val RECALLS_DONE_KEY = "recalls_done"
+private const val NAV_ANIM_MS = 280
+private const val NAV_SLIDE_DIVISOR = 6
 
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
-    NavHost(navController = navController, startDestination = SplashRoute, modifier = modifier) {
+    NavHost(
+        navController = navController,
+        startDestination = SplashRoute,
+        modifier = modifier,
+        enterTransition = {
+            fadeIn(tween(NAV_ANIM_MS)) + slideInHorizontally(tween(NAV_ANIM_MS)) { it / NAV_SLIDE_DIVISOR }
+        },
+        exitTransition = { fadeOut(tween(NAV_ANIM_MS)) },
+        popEnterTransition = { fadeIn(tween(NAV_ANIM_MS)) },
+        popExitTransition = {
+            fadeOut(tween(NAV_ANIM_MS)) + slideOutHorizontally(tween(NAV_ANIM_MS)) { it / NAV_SLIDE_DIVISOR }
+        },
+    ) {
         composable<SplashRoute> {
             SplashScreen(
                 onDestination = { destination ->

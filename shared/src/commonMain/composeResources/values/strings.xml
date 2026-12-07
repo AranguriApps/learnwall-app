@@ -148,9 +148,7 @@
 
     <string name="settings_title">Settings</string>
     <string name="settings_how_points">How points work</string>
-    <string name="settings_how_points_body">• +10 for each day you log at least one entry.\n• −5 for each missed day since you joined (today never counts until it ends).\n• +20 every time your streak reaches a multiple of 7 days.\n• +2 for each Daily recall card, up to 3 per day.\n• Your score never goes below 0. Weekly ranking uses the last 7 days without streak bonus.</string>
     <string name="settings_about">About LearnWall</string>
-    <string name="settings_about_body">LearnWall · built with Kotlin Multiplatform and Compose Multiplatform.\nRunning on %1$s.</string>
 
     <string name="time_now">now</string>
     <string name="time_minutes">%1$dm</string>
@@ -280,4 +278,40 @@
     <string name="welcome_mock_guide">Study guide</string>
     <string name="welcome_mock_quiz">Quiz 4/8</string>
     <string name="welcome_mock_follow">Follow</string>
+    <string name="settings_section_learning">Learning</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_how_points_subtitle">Daily points, streak bonus and recall</string>
+    <string name="settings_science">The science behind LearnWall</string>
+    <string name="settings_science_subtitle">Why a little every day works</string>
+    <string name="settings_about_subtitle">Version, credits and source code</string>
+    <string name="settings_sign_out_subtitle">You can sign back in at any time</string>
+    <string name="settings_sign_out_confirm_title">Sign out?</string>
+    <string name="settings_sign_out_confirm_body">Your notes, streak and points stay safe in your account.</string>
+    <string name="settings_footer">LearnWall %1$s · %2$s</string>
+    <string name="settings_made_with">Made with Kotlin Multiplatform</string>
+    <string name="points_rule_daily_title">Log every day</string>
+    <string name="points_rule_daily_body">Each day with at least one note. More notes the same day do not add more.</string>
+    <string name="points_rule_missed_title">Missed days</string>
+    <string name="points_rule_missed_body">Each day without a note since you joined. Today never counts until it ends.</string>
+    <string name="points_rule_bonus_title">Weekly streak bonus</string>
+    <string name="points_rule_bonus_body">Every time your streak reaches 7, 14, 21… days.</string>
+    <string name="points_rule_recall_title">Daily recall</string>
+    <string name="points_rule_recall_body">Each recall card, up to 3 a day, whether you remembered it or not.</string>
+    <string name="points_rule_footer">Your score never goes below 0. The weekly ranking uses the last 7 days without the streak bonus.</string>
+    <string name="science_spacing_title">Spacing effect</string>
+    <string name="science_spacing_body">Spreading study over time beats cramming the same hours into one night (Cepeda et al., 2006). That is why LearnWall rewards a little every day.</string>
+    <string name="science_retrieval_title">Retrieval practice</string>
+    <string name="science_retrieval_body">Trying to remember strengthens memory more than re-reading (Roediger &amp; Karpicke, 2006). Daily recall hides your old notes and asks you first.</string>
+    <string name="science_generation_title">Generation effect</string>
+    <string name="science_generation_body">Explaining an idea in your own words deepens understanding, so every note starts as an explanation to a classmate.</string>
+    <string name="science_metacognition_title">Metacognition</string>
+    <string name="science_metacognition_body">Rating your confidence and writing what is still unclear shows you what to review. It drives exam readiness and your study guide.</string>
+    <string name="about_tagline">Learn a little, every day.</string>
+    <string name="about_contest_title">Built for the Kotlin Student Coding Competition 2026</string>
+    <string name="about_contest_body">LearnWall was designed and built from scratch for the contest by Jonathan Aranguri, a Computer Science student who works as a developer and wanted to stop cramming before exams.</string>
+    <string name="about_linkedin">Connect on LinkedIn</string>
+    <string name="about_github">View the source on GitHub</string>
+    <string name="about_stack_title">Built with</string>
+    <string name="about_version">Version %1$s · Running on %2$s</string>
 </resources>

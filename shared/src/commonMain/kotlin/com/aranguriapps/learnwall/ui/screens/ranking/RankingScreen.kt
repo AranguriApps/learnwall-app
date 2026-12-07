@@ -1,5 +1,8 @@
 package com.aranguriapps.learnwall.ui.screens.ranking
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,12 +25,15 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,6 +45,9 @@ import com.aranguriapps.learnwall.domain.model.LeaderboardEntry
 import com.aranguriapps.learnwall.domain.model.LeaderboardPeriod
 import com.aranguriapps.learnwall.ui.common.message
 import com.aranguriapps.learnwall.ui.components.Avatar
+import com.aranguriapps.learnwall.ui.components.CelebrationOverlay
+import com.aranguriapps.learnwall.ui.components.CelebrationSpec
+import com.aranguriapps.learnwall.ui.components.ConfettiBurst
 import com.aranguriapps.learnwall.ui.components.EmptyState
 import com.aranguriapps.learnwall.ui.components.ErrorState
 import com.aranguriapps.learnwall.ui.components.LeaderboardRow
@@ -47,17 +57,27 @@ import com.aranguriapps.learnwall.ui.components.flagEmoji
 import com.aranguriapps.learnwall.ui.screens.feed.ScreenHeader
 import com.aranguriapps.learnwall.ui.screens.settings.HowPointsWorkDialog
 import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
+import com.aranguriapps.learnwall.ui.theme.PillShape
 import com.aranguriapps.learnwall.ui.theme.Spacing
+import com.aranguriapps.learnwall.ui.theme.amberContainer
+import com.aranguriapps.learnwall.ui.theme.onAmberContainer
 import learnwall.shared.generated.resources.Res
+import learnwall.shared.generated.resources.celebration_first_country
+import learnwall.shared.generated.resources.celebration_first_global
+import learnwall.shared.generated.resources.celebration_first_title
+import learnwall.shared.generated.resources.celebration_keep_going
 import learnwall.shared.generated.resources.ic_help
 import learnwall.shared.generated.resources.ic_leaderboard
+import learnwall.shared.generated.resources.ic_leaderboard_filled
 import learnwall.shared.generated.resources.ranking_all_time
 import learnwall.shared.generated.resources.ranking_empty
 import learnwall.shared.generated.resources.ranking_global
+import learnwall.shared.generated.resources.ranking_podium_banner
 import learnwall.shared.generated.resources.ranking_title
 import learnwall.shared.generated.resources.ranking_week
 import learnwall.shared.generated.resources.ranking_you
 import learnwall.shared.generated.resources.settings_how_points
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -72,6 +92,8 @@ fun RankingScreen(
     RankingContent(state = state, onEvent = viewModel::onEvent, onPersonClick = onPersonClick, modifier = modifier)
 }
 
+private const val PODIUM_RANKS = 3
+
 @Composable
 private fun RankingContent(
     state: RankingUiState,
@@ -80,66 +102,145 @@ private fun RankingContent(
     modifier: Modifier = Modifier,
 ) {
     var showRules by remember { mutableStateOf(false) }
-    Column(modifier = modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = Spacing.maxContentWidth).weight(1f)) {
-            ScreenHeader(stringResource(Res.string.ranking_title))
-            RankingFilters(state = state, onEvent = onEvent, modifier = Modifier.padding(horizontal = Spacing.lg))
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(Spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-            ) {
-                when {
-                    state.isLoading -> {
-                        items(6) { Skeleton(height = 40.dp, modifier = Modifier.padding(vertical = Spacing.xs)) }
-                    }
+    var celebrated by remember { mutableStateOf(emptySet<Pair<Boolean, LeaderboardPeriod>>()) }
+    var celebration by remember { mutableStateOf<CelebrationSpec?>(null) }
+    var podiumBurst by remember { mutableStateOf<Pair<Boolean, LeaderboardPeriod>?>(null) }
+    val myRank = state.me?.rank?.takeIf { !state.isLoading }
+    val countryName = state.myCountry?.let { CountryCatalog.find(it)?.name ?: it }
+    LaunchedEffect(myRank, state.countryScope, state.period) {
+        val view = state.countryScope to state.period
+        if (myRank == null || myRank > PODIUM_RANKS || view in celebrated) return@LaunchedEffect
+        celebrated = celebrated + view
+        if (myRank == 1) {
+            celebration =
+                CelebrationSpec(
+                    icon = Res.drawable.ic_leaderboard_filled,
+                    title = getString(Res.string.celebration_first_title),
+                    message =
+                        if (state.countryScope && countryName != null) {
+                            getString(Res.string.celebration_first_country, countryName)
+                        } else {
+                            getString(Res.string.celebration_first_global)
+                        },
+                )
+        } else {
+            podiumBurst = view
+        }
+    }
+    Box(modifier = modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.widthIn(max = Spacing.maxContentWidth).weight(1f)) {
+                ScreenHeader(stringResource(Res.string.ranking_title))
+                RankingFilters(state = state, onEvent = onEvent, modifier = Modifier.padding(horizontal = Spacing.lg))
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(Spacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                ) {
+                    when {
+                        state.isLoading -> {
+                            items(6) { Skeleton(height = 40.dp, modifier = Modifier.padding(vertical = Spacing.xs)) }
+                        }
 
-                    state.error != null -> {
-                        item { ErrorState(state.error.message(), onRetry = { onEvent(RankingUiEvent.Retry) }) }
-                    }
+                        state.error != null -> {
+                            item { ErrorState(state.error.message(), onRetry = { onEvent(RankingUiEvent.Retry) }) }
+                        }
 
-                    state.entries.isEmpty() -> {
-                        item {
-                            EmptyState(
-                                Res.drawable.ic_leaderboard,
-                                stringResource(Res.string.ranking_title),
-                                stringResource(Res.string.ranking_empty),
-                            )
+                        state.entries.isEmpty() -> {
+                            item {
+                                EmptyState(
+                                    Res.drawable.ic_leaderboard,
+                                    stringResource(Res.string.ranking_title),
+                                    stringResource(Res.string.ranking_empty),
+                                )
+                            }
+                        }
+
+                        else -> {
+                            if (myRank != null && myRank <= PODIUM_RANKS) {
+                                item { PodiumBanner(rank = myRank) }
+                            }
+                            item {
+                                Podium(
+                                    top = state.podium,
+                                    currentUserId = state.myId,
+                                    onPersonClick = { onPersonClick(it.username) },
+                                    modifier = Modifier.padding(bottom = Spacing.lg),
+                                )
+                            }
+                            items(state.rest, key = { it.author.id }) { entry ->
+                                LeaderboardRow(
+                                    entry = entry,
+                                    isMe = entry.author.id == state.myId,
+                                    onClick = { onPersonClick(entry.author.username) },
+                                )
+                            }
                         }
                     }
-
-                    else -> {
-                        item {
-                            Podium(
-                                top = state.podium,
-                                currentUserId = state.myId,
-                                onPersonClick = { onPersonClick(it.username) },
-                                modifier = Modifier.padding(bottom = Spacing.lg),
+                    item {
+                        TextButton(onClick = { showRules = true }, modifier = Modifier.fillMaxWidth()) {
+                            Icon(painterResource(Res.drawable.ic_help), contentDescription = null)
+                            Text(
+                                stringResource(Res.string.settings_how_points),
+                                modifier = Modifier.padding(start = Spacing.sm),
                             )
                         }
-                        items(state.rest, key = { it.author.id }) { entry ->
-                            LeaderboardRow(
-                                entry = entry,
-                                isMe = entry.author.id == state.myId,
-                                onClick = { onPersonClick(entry.author.username) },
-                            )
-                        }
-                    }
-                }
-                item {
-                    TextButton(onClick = { showRules = true }, modifier = Modifier.fillMaxWidth()) {
-                        Icon(painterResource(Res.drawable.ic_help), contentDescription = null)
-                        Text(
-                            stringResource(Res.string.settings_how_points),
-                            modifier = Modifier.padding(start = Spacing.sm),
-                        )
                     }
                 }
             }
+            state.me?.takeIf { !state.isLoading }?.let { me -> MyPositionBar(me) }
         }
-        state.me?.takeIf { !state.isLoading }?.let { me -> MyPositionBar(me) }
+        podiumBurst?.let {
+            ConfettiBurst(
+                modifier = Modifier.matchParentSize(),
+                key = it,
+                origin = Offset(0.5f, 0.35f),
+            )
+        }
+        CelebrationOverlay(
+            spec = celebration,
+            actionText = stringResource(Res.string.celebration_keep_going),
+            onDismiss = { celebration = null },
+        )
     }
     if (showRules) HowPointsWorkDialog(onDismiss = { showRules = false })
+}
+
+@Composable
+private fun PodiumBanner(
+    rank: Int,
+    modifier: Modifier = Modifier,
+) {
+    val scale = remember { Animatable(0.4f) }
+    LaunchedEffect(rank) {
+        scale.snapTo(0.4f)
+        scale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow))
+    }
+    Box(modifier = modifier.fillMaxWidth().padding(bottom = Spacing.sm), contentAlignment = Alignment.Center) {
+        Surface(
+            shape = PillShape,
+            color = MaterialTheme.colorScheme.amberContainer,
+            modifier = Modifier.scale(scale.value),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+            ) {
+                Icon(
+                    painterResource(Res.drawable.ic_leaderboard_filled),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    stringResource(Res.string.ranking_podium_banner, rank),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onAmberContainer,
+                )
+            }
+        }
+    }
 }
 
 @Composable

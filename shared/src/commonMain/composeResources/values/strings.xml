@@ -261,4 +261,22 @@
     <string name="guide_open_compendium">Open compendium instead</string>
     <string name="guide_read_more">Read more</string>
     <string name="guide_show_less">Show less</string>
+    <string name="celebration_points">+%1$d pts</string>
+    <string name="celebration_keep_going">Keep going</string>
+    <string name="celebration_logged_title">Day %1$d of your streak!</string>
+    <string name="celebration_logged_first">You started a streak!</string>
+    <string name="celebration_logged_body">You turned today into learning. Come back tomorrow to keep the flame alive.</string>
+    <string name="celebration_bonus_body">%1$d days in a row. That earns you a +20 bonus.</string>
+    <string name="celebration_recall_title">Memory boost!</string>
+    <string name="celebration_recall_body">You remembered %1$d of %2$d notes. Spaced recall is working.</string>
+    <string name="celebration_first_title">You're #1!</string>
+    <string name="celebration_first_global">You lead the global leaderboard. Keep your streak to stay on top.</string>
+    <string name="celebration_first_country">You lead the leaderboard in %1$s. Keep your streak to stay on top.</string>
+    <string name="ranking_podium_banner">You're on the podium · #%1$d</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_swipe">Swipe to continue</string>
+    <string name="welcome_mock_today">Today</string>
+    <string name="welcome_mock_guide">Study guide</string>
+    <string name="welcome_mock_quiz">Quiz 4/8</string>
+    <string name="welcome_mock_follow">Follow</string>
 </resources>

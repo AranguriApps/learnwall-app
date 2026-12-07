@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +38,8 @@ import com.aranguriapps.learnwall.domain.model.SubjectIcons
 import com.aranguriapps.learnwall.domain.model.SubjectKind
 import com.aranguriapps.learnwall.domain.scoring.StreakStatus
 import com.aranguriapps.learnwall.ui.common.message
+import com.aranguriapps.learnwall.ui.components.CelebrationOverlay
+import com.aranguriapps.learnwall.ui.components.CelebrationSpec
 import com.aranguriapps.learnwall.ui.components.DayStatusCard
 import com.aranguriapps.learnwall.ui.components.ExamCountdownCard
 import com.aranguriapps.learnwall.ui.components.FloatingPoints
@@ -54,10 +55,14 @@ import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
 import com.aranguriapps.learnwall.ui.theme.Spacing
 import kotlinx.datetime.LocalDate
 import learnwall.shared.generated.resources.Res
-import learnwall.shared.generated.resources.action_ok
 import learnwall.shared.generated.resources.action_try_again
+import learnwall.shared.generated.resources.celebration_bonus_body
+import learnwall.shared.generated.resources.celebration_keep_going
+import learnwall.shared.generated.resources.celebration_logged_body
+import learnwall.shared.generated.resources.celebration_logged_first
+import learnwall.shared.generated.resources.celebration_logged_title
 import learnwall.shared.generated.resources.ic_lightbulb_filled
-import learnwall.shared.generated.resources.today_bonus_body
+import learnwall.shared.generated.resources.ic_local_fire_department_filled
 import learnwall.shared.generated.resources.today_bonus_title
 import learnwall.shared.generated.resources.today_exams
 import learnwall.shared.generated.resources.today_greeting_afternoon
@@ -65,7 +70,6 @@ import learnwall.shared.generated.resources.today_greeting_evening
 import learnwall.shared.generated.resources.today_greeting_morning
 import learnwall.shared.generated.resources.today_load_error
 import learnwall.shared.generated.resources.today_logged_again
-import learnwall.shared.generated.resources.today_logged_snackbar
 import learnwall.shared.generated.resources.today_recall_body
 import learnwall.shared.generated.resources.today_recall_cta
 import learnwall.shared.generated.resources.today_recall_done
@@ -149,16 +153,31 @@ private fun LoadedToday(
     val currentOnEvent by rememberUpdatedState(onEvent)
     val snackbarHost = remember { SnackbarHostState() }
     var floatingPoints by remember { mutableStateOf<Int?>(null) }
-    var bonusStreak by remember { mutableStateOf<Int?>(null) }
+    var celebrationSpec by remember { mutableStateOf<CelebrationSpec?>(null) }
+    var pendingPoints by remember { mutableStateOf<Int?>(null) }
     var pulseKey by remember { mutableStateOf<Int?>(null) }
     LaunchedEffect(state.celebration) {
         val celebration = state.celebration ?: return@LaunchedEffect
         currentOnEvent(TodayUiEvent.CelebrationShown)
         if (celebration.points > 0) {
-            floatingPoints = celebration.points
-            pulseKey = (pulseKey ?: 0) + 1
-            if (celebration.weeklyBonus) bonusStreak = celebration.streak
-            snackbarHost.showSnackbar(getString(Res.string.today_logged_snackbar, celebration.streak))
+            pendingPoints = celebration.points
+            celebrationSpec =
+                CelebrationSpec(
+                    icon = Res.drawable.ic_local_fire_department_filled,
+                    title =
+                        when {
+                            celebration.weeklyBonus -> getString(Res.string.today_bonus_title)
+                            celebration.streak <= 1 -> getString(Res.string.celebration_logged_first)
+                            else -> getString(Res.string.celebration_logged_title, celebration.streak)
+                        },
+                    message =
+                        if (celebration.weeklyBonus) {
+                            getString(Res.string.celebration_bonus_body, celebration.streak)
+                        } else {
+                            getString(Res.string.celebration_logged_body)
+                        },
+                    points = celebration.points,
+                )
         } else {
             snackbarHost.showSnackbar(getString(Res.string.today_logged_again))
         }
@@ -215,6 +234,16 @@ private fun LoadedToday(
             }
         }
         SnackbarHost(snackbarHost, modifier = Modifier.align(Alignment.BottomCenter))
+        CelebrationOverlay(
+            spec = celebrationSpec,
+            actionText = stringResource(Res.string.celebration_keep_going),
+            onDismiss = {
+                celebrationSpec = null
+                floatingPoints = pendingPoints
+                pendingPoints = null
+                pulseKey = (pulseKey ?: 0) + 1
+            },
+        )
     }
     if (state.newEntryOpen) {
         NewEntrySheet(
@@ -222,18 +251,6 @@ private fun LoadedToday(
             alreadyLoggedToday = content.status == StreakStatus.LoggedToday,
             onPost = { onEvent(TodayUiEvent.EntryPosted) },
             onDismiss = { onEvent(TodayUiEvent.CloseNewEntry) },
-        )
-    }
-    bonusStreak?.let { streak ->
-        AlertDialog(
-            onDismissRequest = { bonusStreak = null },
-            title = { Text(stringResource(Res.string.today_bonus_title)) },
-            text = { Text(stringResource(Res.string.today_bonus_body, streak)) },
-            confirmButton = {
-                TextButton(
-                    onClick = { bonusStreak = null },
-                ) { Text(stringResource(Res.string.action_ok)) }
-            },
         )
     }
 }

@@ -21,19 +21,19 @@ internal val LightColors =
         onTertiary = Color(0xFFFFFFFF),
         tertiaryContainer = Color(0xFFE9E1FF),
         onTertiaryContainer = Color(0xFF24105E),
-        background = Color(0xFFFAF8F3),
+        background = Color(0xFFF6F8F7),
         onBackground = Color(0xFF18201B),
-        surface = Color(0xFFFAF8F3),
+        surface = Color(0xFFFFFFFF),
         onSurface = Color(0xFF18201B),
-        surfaceVariant = Color(0xFFF1EEE6),
-        onSurfaceVariant = Color(0xFF5B645E),
+        surfaceVariant = Color(0xFFEFF3F1),
+        onSurfaceVariant = Color(0xFF5A6660),
         surfaceContainerLowest = Color(0xFFFFFFFF),
-        surfaceContainerLow = Color(0xFFF6F3EC),
-        surfaceContainer = Color(0xFFF1EEE6),
-        surfaceContainerHigh = Color(0xFFEBE7DE),
-        surfaceContainerHighest = Color(0xFFE5E1D7),
-        outline = Color(0xFFD9D4C7),
-        outlineVariant = Color(0xFFE6E2D8),
+        surfaceContainerLow = Color(0xFFF3F6F4),
+        surfaceContainer = Color(0xFFEDF2EF),
+        surfaceContainerHigh = Color(0xFFE6ECE8),
+        surfaceContainerHighest = Color(0xFFDFE6E2),
+        outline = Color(0xFFDCE3DF),
+        outlineVariant = Color(0xFFE8EDEA),
         error = Color(0xFFD64545),
         onError = Color(0xFFFFFFFF),
     )
@@ -100,5 +100,5 @@ val ColorScheme.heatmapLevels: List<Color>
         if (isDark) {
             listOf(Color(0xFF1E2621), Color(0xFF1F4D33), Color(0xFF2C7A4D), Color(0xFF5FD38D))
         } else {
-            listOf(Color(0xFFEBEDE6), Color(0xFFB6E3C6), Color(0xFF6CC793), Color(0xFF2E9E5B))
+            listOf(Color(0xFFE8EDEA), Color(0xFFB6E3C6), Color(0xFF6CC793), Color(0xFF2E9E5B))
         }

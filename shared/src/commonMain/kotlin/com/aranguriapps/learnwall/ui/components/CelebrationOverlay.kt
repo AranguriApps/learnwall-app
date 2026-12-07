@@ -151,7 +151,7 @@ private fun CelebrationCard(
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 6.dp,
+        tonalElevation = 0.dp,
         shadowElevation = 12.dp,
         modifier =
             modifier

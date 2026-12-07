@@ -167,14 +167,14 @@ private fun RankingFilters(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             FilterChip(
-                selected = state.period == LeaderboardPeriod.Week,
-                onClick = { onEvent(RankingUiEvent.PeriodChanged(LeaderboardPeriod.Week)) },
-                label = { Text(stringResource(Res.string.ranking_week)) },
-            )
-            FilterChip(
                 selected = state.period == LeaderboardPeriod.AllTime,
                 onClick = { onEvent(RankingUiEvent.PeriodChanged(LeaderboardPeriod.AllTime)) },
                 label = { Text(stringResource(Res.string.ranking_all_time)) },
+            )
+            FilterChip(
+                selected = state.period == LeaderboardPeriod.Week,
+                onClick = { onEvent(RankingUiEvent.PeriodChanged(LeaderboardPeriod.Week)) },
+                label = { Text(stringResource(Res.string.ranking_week)) },
             )
         }
     }

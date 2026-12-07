@@ -38,6 +38,7 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -52,6 +53,7 @@ import com.aranguriapps.learnwall.core.formatShort
 import com.aranguriapps.learnwall.domain.model.SubjectKind
 import com.aranguriapps.learnwall.ui.common.message
 import com.aranguriapps.learnwall.ui.components.LearnWallButton
+import com.aranguriapps.learnwall.ui.components.PopIn
 import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
 import com.aranguriapps.learnwall.ui.theme.Spacing
 import com.aranguriapps.learnwall.ui.theme.paletteColor
@@ -145,6 +147,7 @@ private fun FirstSubjectContent(
                     .padding(Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
+            OnboardingStepHeader(step = 2)
             Text(stringResource(Res.string.subject_title), style = MaterialTheme.typography.headlineSmall)
             Text(
                 stringResource(Res.string.subject_subtitle),
@@ -183,7 +186,11 @@ private fun FirstSubjectContent(
                 outlined = true,
             )
             state.drafts.forEach { draft ->
-                DraftSubjectRow(draft = draft, onRemove = { onEvent(FirstSubjectUiEvent.RemoveDraft(draft)) })
+                key(draft) {
+                    PopIn {
+                        DraftSubjectRow(draft = draft, onRemove = { onEvent(FirstSubjectUiEvent.RemoveDraft(draft)) })
+                    }
+                }
             }
             state.error?.let { Text(it.message(), color = MaterialTheme.colorScheme.error) }
             LearnWallButton(

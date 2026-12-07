@@ -274,6 +274,7 @@
     <string name="celebration_first_country">You lead the leaderboard in %1$s. Keep your streak to stay on top.</string>
     <string name="ranking_podium_banner">You're on the podium · #%1$d</string>
     <string name="welcome_skip">Skip</string>
+    <string name="onboarding_step">Step %1$d of %2$d</string>
     <string name="welcome_swipe">Swipe to continue</string>
     <string name="welcome_mock_today">Today</string>
     <string name="welcome_mock_guide">Study guide</string>

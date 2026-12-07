@@ -1,5 +1,9 @@
 package com.aranguriapps.learnwall.ui.screens.onboarding
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,10 +31,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -128,12 +134,8 @@ private fun CreateProfileContent(
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Avatar(
-                name = state.displayName,
-                colorIndex = state.avatarColor,
-                size = 88.dp,
-                textStyle = MaterialTheme.typography.headlineSmall,
-            )
+            OnboardingStepHeader(step = 1)
+            AnimatedAvatar(name = state.displayName, colorIndex = state.avatarColor)
             Text(stringResource(Res.string.profile_title), style = MaterialTheme.typography.headlineSmall)
             Text(
                 stringResource(Res.string.profile_subtitle),
@@ -307,6 +309,42 @@ private fun AvatarColorPicker(
         }
     }
 }
+
+/** The avatar preview bounces whenever the color or the initials change. */
+@Composable
+private fun AnimatedAvatar(
+    name: String,
+    colorIndex: Int,
+    modifier: Modifier = Modifier,
+) {
+    val scale = remember { Animatable(1f) }
+    val initials =
+        name
+            .trim()
+            .split(" ")
+            .filter { it.isNotEmpty() }
+            .take(2)
+            .joinToString("") { it.take(1) }
+    LaunchedEffect(colorIndex, initials) {
+        scale.snapTo(AVATAR_SQUASH)
+        scale.animateTo(1f, spring(dampingRatio = 0.35f, stiffness = Spring.StiffnessMedium))
+    }
+    val ring by animateColorAsState(paletteColor(colorIndex).copy(alpha = 0.25f))
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.size(112.dp).clip(CircleShape).background(ring),
+    ) {
+        Avatar(
+            name = name,
+            colorIndex = colorIndex,
+            size = 92.dp,
+            textStyle = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.scale(scale.value),
+        )
+    }
+}
+
+private const val AVATAR_SQUASH = 0.85f
 
 @Preview
 @Composable

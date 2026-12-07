@@ -49,12 +49,14 @@ import com.aranguriapps.learnwall.ui.theme.paletteColor
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import learnwall.shared.generated.resources.Res
+import learnwall.shared.generated.resources.entry_private_badge
 import learnwall.shared.generated.resources.entry_react
 import learnwall.shared.generated.resources.entry_read_more
 import learnwall.shared.generated.resources.entry_still_unclear
 import learnwall.shared.generated.resources.ic_help
 import learnwall.shared.generated.resources.ic_lightbulb
 import learnwall.shared.generated.resources.ic_lightbulb_filled
+import learnwall.shared.generated.resources.ic_visibility_off
 import learnwall.shared.generated.resources.time_days
 import learnwall.shared.generated.resources.time_hours
 import learnwall.shared.generated.resources.time_minutes
@@ -96,6 +98,31 @@ fun SubjectPill(
     ) {
         Box(Modifier.size(8.dp).background(color, CircleShape))
         Text(subject.name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+/** Marks a note only its author can see. */
+@Composable
+private fun PrivatePill(modifier: Modifier = Modifier) {
+    Row(
+        modifier =
+            modifier
+                .background(MaterialTheme.colorScheme.surfaceContainer, PillShape)
+                .padding(horizontal = Spacing.md, vertical = Spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        Icon(
+            painterResource(Res.drawable.ic_visibility_off),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(14.dp),
+        )
+        Text(
+            stringResource(Res.string.entry_private_badge),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -150,7 +177,13 @@ fun EntryCard(
                     )
                 }
             }
-            SubjectPill(item.subject)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SubjectPill(item.subject)
+                if (item.isPrivate) PrivatePill()
+            }
             Text(
                 text = item.content,
                 style = MaterialTheme.typography.bodyLarge,

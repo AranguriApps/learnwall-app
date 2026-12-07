@@ -30,6 +30,7 @@ data class FeedItem(
     val subject: SubjectTag,
     val reactionCount: Int,
     val reactedByMe: Boolean,
+    val isPrivate: Boolean = false,
 )
 
 data class PublicProfile(

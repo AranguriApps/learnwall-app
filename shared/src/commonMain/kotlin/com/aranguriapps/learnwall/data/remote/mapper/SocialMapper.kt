@@ -22,6 +22,7 @@ internal fun FeedItemDto.toDomain(): FeedItem =
         subject = SubjectTag(subjectId, subjectName, subjectColor),
         reactionCount = reactionCount,
         reactedByMe = reactedByMe,
+        isPrivate = isPrivate,
     )
 
 internal fun PublicProfileDto.toDomain(): PublicProfile =

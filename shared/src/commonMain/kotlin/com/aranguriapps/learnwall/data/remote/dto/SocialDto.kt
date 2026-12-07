@@ -23,6 +23,7 @@ data class FeedItemDto(
     @SerialName("subject_color") val subjectColor: Int,
     @SerialName("reaction_count") val reactionCount: Int,
     @SerialName("reacted_by_me") val reactedByMe: Boolean,
+    @SerialName("is_private") val isPrivate: Boolean = false,
 )
 
 @Serializable

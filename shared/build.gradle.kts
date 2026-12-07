@@ -126,7 +126,15 @@ buildkonfig {
                 ).getOrElse("sb_publishable_68KINfF3YgpxPGE3p9GMiQ_qrlG3GPM"),
         )
         // Public demo account for judges, also documented in the README. Empty values hide the demo link.
-        buildConfigField(STRING, "DEMO_EMAIL", providers.gradleProperty("learnwall.demo.email").getOrElse(""))
-        buildConfigField(STRING, "DEMO_PASSWORD", providers.gradleProperty("learnwall.demo.password").getOrElse(""))
+        buildConfigField(
+            STRING,
+            "DEMO_EMAIL",
+            providers.gradleProperty("learnwall.demo.email").getOrElse("demo@learnwall.study"),
+        )
+        buildConfigField(
+            STRING,
+            "DEMO_PASSWORD",
+            providers.gradleProperty("learnwall.demo.password").getOrElse("learnwall-demo"),
+        )
     }
 }

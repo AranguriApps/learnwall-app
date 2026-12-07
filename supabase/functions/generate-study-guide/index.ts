@@ -5,7 +5,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 const MAX_ENTRIES = 200;
 const MIN_ENTRIES = 3;
 const DAILY_LIMIT = 10;
-const TIMEOUT_MS = 30_000;
+const TIMEOUT_MS = 50_000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -60,12 +60,12 @@ function isValidGuide(value: unknown): value is Guide {
 
 async function callGemini(system: string, user: string): Promise<Guide | null> {
   const key = Deno.env.get("GEMINI_API_KEY");
-  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-flash-latest";
+  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash";
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent`,
       {
         method: "POST",
         signal: controller.signal,

@@ -44,6 +44,8 @@ import com.aranguriapps.learnwall.ui.components.ExamCountdownCard
 import com.aranguriapps.learnwall.ui.components.FloatingPoints
 import com.aranguriapps.learnwall.ui.components.LearnWallButton
 import com.aranguriapps.learnwall.ui.components.PointsChip
+import com.aranguriapps.learnwall.ui.components.Skeleton
+import com.aranguriapps.learnwall.ui.components.SkeletonCard
 import com.aranguriapps.learnwall.ui.components.StreakChip
 import com.aranguriapps.learnwall.ui.components.SubjectCard
 import com.aranguriapps.learnwall.ui.components.WeekStrip
@@ -106,7 +108,7 @@ private fun TodayContent(
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         when (state) {
             TodayUiState.Loading -> {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                TodaySkeleton()
             }
 
             is TodayUiState.Error -> {
@@ -352,5 +354,19 @@ private fun TodayContentPreview() {
             onStartRecall = {},
             onSubjectClick = {},
         )
+    }
+}
+
+@Composable
+private fun TodaySkeleton(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.widthIn(max = Spacing.maxContentWidth).fillMaxWidth().padding(Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+    ) {
+        Skeleton(modifier = Modifier.fillMaxWidth(0.7f), height = 36.dp)
+        Skeleton(modifier = Modifier.fillMaxWidth(0.4f), height = 32.dp)
+        Skeleton(modifier = Modifier.fillMaxWidth(), height = 200.dp)
+        Skeleton(modifier = Modifier.fillMaxWidth(), height = 160.dp)
+        SkeletonCard()
     }
 }

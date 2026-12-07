@@ -9,4 +9,19 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform) apply false
     alias(libs.plugins.kotlinSerialization) apply false
     alias(libs.plugins.buildkonfig) apply false
+    alias(libs.plugins.spotless)
+}
+
+spotless {
+    val ktlintVersion = libs.versions.ktlint.get()
+    val composeRules = "io.nlopez.compose.rules:ktlint:${libs.versions.compose.rules.get()}"
+    kotlin {
+        target("**/src/**/*.kt")
+        targetExclude("**/build/**")
+        ktlint(ktlintVersion).customRuleSets(listOf(composeRules))
+    }
+    kotlinGradle {
+        target("*.gradle.kts", "*/*.gradle.kts")
+        ktlint(ktlintVersion)
+    }
 }

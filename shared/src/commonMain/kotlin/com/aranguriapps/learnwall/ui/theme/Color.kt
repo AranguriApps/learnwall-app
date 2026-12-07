@@ -1,8 +1,10 @@
 package com.aranguriapps.learnwall.ui.theme
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 
 internal val LightColors =
     lightColorScheme(
@@ -12,8 +14,9 @@ internal val LightColors =
         onPrimaryContainer = Color(0xFF0B3A1F),
         secondary = Color(0xFFF5A524),
         onSecondary = Color(0xFF2B1A00),
-        secondaryContainer = Color(0xFFFDEBC8),
-        onSecondaryContainer = Color(0xFF3D2800),
+        // Material uses secondaryContainer for selected chips, segmented buttons and navigation indicators.
+        secondaryContainer = Color(0xFFDDF2E4),
+        onSecondaryContainer = Color(0xFF0B3A1F),
         tertiary = Color(0xFF7F52FF),
         onTertiary = Color(0xFFFFFFFF),
         tertiaryContainer = Color(0xFFE9E1FF),
@@ -43,8 +46,8 @@ internal val DarkColors =
         onPrimaryContainer = Color(0xFFCDEFD9),
         secondary = Color(0xFFFFC062),
         onSecondary = Color(0xFF3D2800),
-        secondaryContainer = Color(0xFF4A3500),
-        onSecondaryContainer = Color(0xFFFDEBC8),
+        secondaryContainer = Color(0xFF234431),
+        onSecondaryContainer = Color(0xFFCDEFD9),
         tertiary = Color(0xFFB9A3FF),
         onTertiary = Color(0xFF24105E),
         tertiaryContainer = Color(0xFF33236E),
@@ -81,3 +84,21 @@ val SubjectPalette: List<Color> =
 
 /** Returns the palette color for a stored index, falling back to the first one when out of range. */
 fun paletteColor(index: Int): Color = SubjectPalette.getOrElse(index) { SubjectPalette.first() }
+
+private const val DARK_LUMINANCE = 0.5f
+
+private val ColorScheme.isDark: Boolean get() = background.luminance() < DARK_LUMINANCE
+
+/** Soft amber for points, streaks and the "not logged yet" card. */
+val ColorScheme.amberContainer: Color get() = if (isDark) Color(0xFF4A3500) else Color(0xFFFDEBC8)
+
+val ColorScheme.onAmberContainer: Color get() = if (isDark) Color(0xFFFDEBC8) else Color(0xFF3D2800)
+
+/** Heatmap greens for 0, 1, 2 and 3+ entries. */
+val ColorScheme.heatmapLevels: List<Color>
+    get() =
+        if (isDark) {
+            listOf(Color(0xFF1E2621), Color(0xFF1F4D33), Color(0xFF2C7A4D), Color(0xFF5FD38D))
+        } else {
+            listOf(Color(0xFFEBEDE6), Color(0xFFB6E3C6), Color(0xFF6CC793), Color(0xFF2E9E5B))
+        }

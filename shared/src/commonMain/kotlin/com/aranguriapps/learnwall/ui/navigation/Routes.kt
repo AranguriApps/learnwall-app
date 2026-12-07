@@ -20,4 +20,7 @@ data object CreateProfileRoute
 data object FirstSubjectRoute
 
 @Serializable
-data object HomeRoute
+data object MainRoute
+
+@Serializable
+data object RecallRoute

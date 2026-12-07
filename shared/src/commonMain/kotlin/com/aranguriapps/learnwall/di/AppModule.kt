@@ -1,20 +1,33 @@
 package com.aranguriapps.learnwall.di
 
 import com.aranguriapps.learnwall.BuildKonfig
+import com.aranguriapps.learnwall.data.local.AppPreferences
 import com.aranguriapps.learnwall.data.remote.createLearnWallSupabaseClient
 import com.aranguriapps.learnwall.data.repository.AuthRepositoryImpl
+import com.aranguriapps.learnwall.data.repository.EntryRepositoryImpl
 import com.aranguriapps.learnwall.data.repository.ProfileRepositoryImpl
+import com.aranguriapps.learnwall.data.repository.ReviewRepositoryImpl
+import com.aranguriapps.learnwall.data.repository.StatsRepositoryImpl
 import com.aranguriapps.learnwall.data.repository.SubjectRepositoryImpl
+import com.aranguriapps.learnwall.domain.recall.RecallQueueLoader
 import com.aranguriapps.learnwall.domain.repository.AuthRepository
+import com.aranguriapps.learnwall.domain.repository.EntryRepository
 import com.aranguriapps.learnwall.domain.repository.ProfileRepository
+import com.aranguriapps.learnwall.domain.repository.ReviewRepository
+import com.aranguriapps.learnwall.domain.repository.StatsRepository
 import com.aranguriapps.learnwall.domain.repository.SubjectRepository
 import com.aranguriapps.learnwall.ui.screens.auth.AuthViewModel
 import com.aranguriapps.learnwall.ui.screens.auth.DemoCredentials
-import com.aranguriapps.learnwall.ui.screens.home.HomeViewModel
+import com.aranguriapps.learnwall.ui.screens.entry.NewEntryViewModel
 import com.aranguriapps.learnwall.ui.screens.onboarding.CreateProfileViewModel
 import com.aranguriapps.learnwall.ui.screens.onboarding.FirstSubjectViewModel
+import com.aranguriapps.learnwall.ui.screens.recall.RecallViewModel
+import com.aranguriapps.learnwall.ui.screens.settings.SettingsViewModel
 import com.aranguriapps.learnwall.ui.screens.splash.SplashViewModel
+import com.aranguriapps.learnwall.ui.screens.today.TodayViewModel
+import com.russhwolf.settings.Settings
 import org.koin.core.module.Module
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -27,6 +40,11 @@ private val dataModule =
         singleOf(::AuthRepositoryImpl) bind AuthRepository::class
         singleOf(::ProfileRepositoryImpl) bind ProfileRepository::class
         singleOf(::SubjectRepositoryImpl) bind SubjectRepository::class
+        singleOf(::EntryRepositoryImpl) bind EntryRepository::class
+        singleOf(::StatsRepositoryImpl) bind StatsRepository::class
+        singleOf(::ReviewRepositoryImpl) bind ReviewRepository::class
+        single { AppPreferences(Settings()) }
+        factoryOf(::RecallQueueLoader)
     }
 
 private val viewModelModule =
@@ -41,7 +59,10 @@ private val viewModelModule =
         }
         viewModel { CreateProfileViewModel(profileRepository = get()) }
         viewModelOf(::FirstSubjectViewModel)
-        viewModelOf(::HomeViewModel)
+        viewModelOf(::SettingsViewModel)
+        viewModelOf(::NewEntryViewModel)
+        viewModel { TodayViewModel(get(), get(), get(), get(), get()) }
+        viewModel { RecallViewModel(get(), get(), get(), get()) }
     }
 
 val appModules: List<Module> = listOf(dataModule, viewModelModule)

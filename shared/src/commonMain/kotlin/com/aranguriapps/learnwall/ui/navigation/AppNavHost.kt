@@ -1,19 +1,25 @@
 package com.aranguriapps.learnwall.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.aranguriapps.learnwall.ui.screens.auth.AuthScreen
-import com.aranguriapps.learnwall.ui.screens.home.HomeScreen
+import com.aranguriapps.learnwall.ui.screens.main.MainScaffold
 import com.aranguriapps.learnwall.ui.screens.onboarding.CreateProfileScreen
 import com.aranguriapps.learnwall.ui.screens.onboarding.FirstSubjectScreen
+import com.aranguriapps.learnwall.ui.screens.recall.RecallScreen
 import com.aranguriapps.learnwall.ui.screens.splash.SplashDestination
 import com.aranguriapps.learnwall.ui.screens.splash.SplashScreen
 import com.aranguriapps.learnwall.ui.screens.welcome.WelcomeScreen
+
+/** Bumped by the recall session so Today reloads its recall card and points. */
+private const val RECALLS_DONE_KEY = "recalls_done"
 
 @Composable
 fun AppNavHost(
@@ -29,7 +35,7 @@ fun AppNavHost(
                             SplashDestination.Welcome -> WelcomeRoute
                             SplashDestination.CreateProfile -> CreateProfileRoute
                             SplashDestination.FirstSubject -> FirstSubjectRoute
-                            SplashDestination.Home -> HomeRoute
+                            SplashDestination.Home -> MainRoute
                         }
                     navController.replaceAll(route)
                 },
@@ -53,10 +59,25 @@ fun AppNavHost(
             CreateProfileScreen(onContinue = { navController.replaceAll(SplashRoute) })
         }
         composable<FirstSubjectRoute> {
-            FirstSubjectScreen(onContinue = { navController.replaceAll(HomeRoute) })
+            FirstSubjectScreen(onContinue = { navController.replaceAll(MainRoute) })
         }
-        composable<HomeRoute> {
-            HomeScreen(onSignedOut = { navController.replaceAll(WelcomeRoute) })
+        composable<MainRoute> { entry ->
+            val recallsDone by entry.savedStateHandle.getStateFlow(RECALLS_DONE_KEY, 0).collectAsStateWithLifecycle()
+            MainScaffold(
+                onStartRecall = { navController.navigate(RecallRoute) },
+                onSignedOut = { navController.replaceAll(WelcomeRoute) },
+                todayRefreshKey = recallsDone.takeIf { it > 0 },
+            )
+        }
+        composable<RecallRoute> {
+            RecallScreen(
+                onClose = {
+                    navController.previousBackStackEntry?.savedStateHandle?.let { handle ->
+                        handle[RECALLS_DONE_KEY] = (handle.get<Int>(RECALLS_DONE_KEY) ?: 0) + 1
+                    }
+                    navController.popBackStack()
+                },
+            )
         }
     }
 }

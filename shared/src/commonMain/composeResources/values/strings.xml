@@ -36,7 +36,6 @@
     <string name="auth_try_demo">Try the demo account</string>
     <string name="auth_switch_to_sign_up">New here? Create an account</string>
 
-    <string name="home_signed_in">You're signed in.</string>
     <string name="action_sign_out">Sign out</string>
 
     <string name="profile_title">Create your profile</string>
@@ -77,4 +76,80 @@
     <string name="action_ok">OK</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_clear">Clear</string>
+
+    <string name="nav_today">Today</string>
+    <string name="nav_feed">Feed</string>
+    <string name="nav_ranking">Ranking</string>
+    <string name="nav_profile">Profile</string>
+    <string name="coming_soon">Coming soon</string>
+
+    <string name="today_greeting_morning">Good morning, %1$s</string>
+    <string name="today_greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="today_greeting_evening">Good evening, %1$s</string>
+    <string name="today_points">%1$s pts</string>
+    <string name="today_streak_description">%1$d day streak</string>
+    <string name="today_not_logged_title">You haven't logged today yet</string>
+    <string name="today_not_logged_streak">Log something before midnight to keep your %1$d-day streak (+10 pts).</string>
+    <string name="today_not_logged_new">Start a new streak today (+10 pts).</string>
+    <string name="today_not_logged_first">Log your first entry and start your streak (+10 pts).</string>
+    <string name="today_cta">What did you learn today?</string>
+    <string name="today_done_title">Done for today ✓</string>
+    <string name="today_done_body">Day %1$d of your streak. See you tomorrow!</string>
+    <string name="today_add_another">Add another</string>
+    <string name="today_recall_title">Do you still remember?</string>
+    <string name="today_recall_body">%1$d notes from your past are ready to recall · +2 pts each</string>
+    <string name="today_recall_cta">Start recall</string>
+    <string name="today_recall_done">Recall done ✓ · %1$d/%2$d remembered</string>
+    <string name="today_exams">Upcoming exams</string>
+    <string name="today_exam_today">Exam today</string>
+    <string name="today_exam_in_days">in %1$d days</string>
+    <string name="today_entries_count">%1$d entries</string>
+    <string name="today_subjects">Your subjects</string>
+    <string name="today_last_activity">Last entry %1$s</string>
+    <string name="today_no_activity">No entries yet</string>
+    <string name="today_logged_snackbar">Logged! Streak: %1$d days</string>
+    <string name="today_logged_again">Logged! Keep it up.</string>
+    <string name="today_bonus_title">One-week streak!</string>
+    <string name="today_bonus_body">%1$d days in a row. +20 bonus points.</string>
+    <string name="today_load_error">We couldn't load your day.</string>
+
+    <string name="entry_title">New entry</string>
+    <string name="entry_placeholder_1">Explain it like you'd tell a classmate…</string>
+    <string name="entry_placeholder_2">What clicked today?</string>
+    <string name="entry_placeholder_3">One concept, in your own words…</string>
+    <string name="entry_counter">%1$d/%2$d</string>
+    <string name="entry_min_hint">At least %1$d characters</string>
+    <string name="entry_open_question">Something still unclear? (optional)</string>
+    <string name="entry_confidence">How confident are you?</string>
+    <string name="entry_confidence_1">Lost</string>
+    <string name="entry_confidence_2">Shaky</string>
+    <string name="entry_confidence_3">Getting it</string>
+    <string name="entry_confidence_4">Solid</string>
+    <string name="entry_confidence_5">Nailed it</string>
+    <string name="entry_public">Public</string>
+    <string name="entry_public_hint">Visible to your followers</string>
+    <string name="entry_private_hint">Only you can see it</string>
+    <string name="entry_post_points">Post (+10 pts)</string>
+    <string name="entry_post">Post</string>
+
+    <string name="recall_progress">%1$d of %2$d</string>
+    <string name="recall_from_days_ago">From %1$d days ago · %2$s</string>
+    <string name="recall_from_yesterday">From yesterday · %1$s</string>
+    <string name="recall_question">What did you learn here?</string>
+    <string name="recall_answer_hint">Type what you remember (optional)</string>
+    <string name="recall_reveal">Reveal</string>
+    <string name="recall_still_unclear">Still unclear: %1$s</string>
+    <string name="recall_forgot">Forgot</string>
+    <string name="recall_remembered">Remembered</string>
+    <string name="recall_summary_title">%1$d of %2$d remembered · +%3$d pts</string>
+    <string name="recall_summary_forgotten">Comes back tomorrow</string>
+    <string name="recall_summary_perfect">You remembered everything. Great spacing!</string>
+    <string name="recall_back_to_today">Back to today</string>
+    <string name="recall_nothing_due">Nothing to recall right now. Come back tomorrow!</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_how_points">How points work</string>
+    <string name="settings_how_points_body">• +10 for each day you log at least one entry.\n• −5 for each missed day since you joined (today never counts until it ends).\n• +20 every time your streak reaches a multiple of 7 days.\n• +2 for each Daily recall card, up to 3 per day.\n• Your score never goes below 0. Weekly ranking uses the last 7 days without streak bonus.</string>
+    <string name="settings_about">About LearnWall</string>
+    <string name="settings_about_body">LearnWall · built with Kotlin Multiplatform and Compose Multiplatform.\nRunning on %1$s.</string>
 </resources>

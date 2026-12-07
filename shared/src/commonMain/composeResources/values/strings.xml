@@ -81,7 +81,6 @@
     <string name="nav_feed">Feed</string>
     <string name="nav_ranking">Ranking</string>
     <string name="nav_profile">Profile</string>
-    <string name="coming_soon">Coming soon</string>
 
     <string name="today_greeting_morning">Good morning, %1$s</string>
     <string name="today_greeting_afternoon">Good afternoon, %1$s</string>
@@ -152,4 +151,53 @@
     <string name="settings_how_points_body">• +10 for each day you log at least one entry.\n• −5 for each missed day since you joined (today never counts until it ends).\n• +20 every time your streak reaches a multiple of 7 days.\n• +2 for each Daily recall card, up to 3 per day.\n• Your score never goes below 0. Weekly ranking uses the last 7 days without streak bonus.</string>
     <string name="settings_about">About LearnWall</string>
     <string name="settings_about_body">LearnWall · built with Kotlin Multiplatform and Compose Multiplatform.\nRunning on %1$s.</string>
+
+    <string name="time_now">now</string>
+    <string name="time_minutes">%1$dm</string>
+    <string name="time_hours">%1$dh</string>
+    <string name="time_days">%1$dd</string>
+    <string name="entry_still_unclear">Still unclear: %1$s</string>
+    <string name="entry_read_more">Read more</string>
+    <string name="entry_react">Mark as insightful</string>
+    <string name="entry_private_badge">Private</string>
+
+    <string name="follow">Follow</string>
+    <string name="following">Following</string>
+    <string name="followers_count">%1$d followers</string>
+    <string name="following_count">%1$d following</string>
+
+    <string name="feed_title">Feed</string>
+    <string name="feed_search">Search people</string>
+    <string name="feed_empty_title">Your feed is quiet</string>
+    <string name="feed_empty_body">Follow learners to see what they're studying.</string>
+    <string name="feed_suggestions">Top learners in %1$s</string>
+    <string name="feed_suggestions_global">Top learners</string>
+    <string name="feed_end">You're all caught up</string>
+
+    <string name="search_hint">Search by name or @username</string>
+    <string name="search_empty">No learners found for "%1$s"</string>
+    <string name="search_prompt">Find classmates and learners from around the world.</string>
+
+    <string name="ranking_title">Ranking</string>
+    <string name="ranking_global">Global</string>
+    <string name="ranking_week">This week</string>
+    <string name="ranking_all_time">All time</string>
+    <string name="ranking_points">%1$s pts</string>
+    <string name="ranking_you">You · #%1$d · %2$s pts</string>
+    <string name="ranking_empty">No learners here yet. Be the first!</string>
+    <string name="ranking_streak">%1$d-day streak</string>
+
+    <string name="profile_points">Points</string>
+    <string name="profile_streak">Current streak</string>
+    <string name="profile_active_days">Active days</string>
+    <string name="profile_activity">Activity</string>
+    <string name="profile_activity_tooltip">%1$s · %2$d entries</string>
+    <string name="profile_activity_less">Less</string>
+    <string name="profile_activity_more">More</string>
+    <string name="profile_all">All</string>
+    <string name="profile_wall">Learning wall</string>
+    <string name="profile_wall_empty">No public entries yet.</string>
+    <string name="profile_settings">Settings</string>
+    <string name="profile_not_found">We couldn't find this learner.</string>
+    <string name="load_more_error">Couldn't load more. Tap to retry.</string>
 </resources>

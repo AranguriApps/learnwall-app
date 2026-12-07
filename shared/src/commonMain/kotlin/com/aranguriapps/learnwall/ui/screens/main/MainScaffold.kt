@@ -21,10 +21,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.aranguriapps.learnwall.ui.common.isCompactWidth
-import com.aranguriapps.learnwall.ui.screens.settings.SettingsScreen
+import com.aranguriapps.learnwall.ui.screens.feed.FeedScreen
+import com.aranguriapps.learnwall.ui.screens.profile.ProfileScreen
+import com.aranguriapps.learnwall.ui.screens.ranking.RankingScreen
 import com.aranguriapps.learnwall.ui.screens.today.TodayScreen
 import learnwall.shared.generated.resources.Res
-import learnwall.shared.generated.resources.coming_soon
 import learnwall.shared.generated.resources.ic_dynamic_feed
 import learnwall.shared.generated.resources.ic_dynamic_feed_filled
 import learnwall.shared.generated.resources.ic_home
@@ -57,7 +58,9 @@ enum class MainTab(
 @Composable
 fun MainScaffold(
     onStartRecall: () -> Unit,
-    onSignedOut: () -> Unit,
+    onPersonClick: (String) -> Unit,
+    onSearchClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
     todayRefreshKey: Any? = null,
 ) {
@@ -112,16 +115,16 @@ fun MainScaffold(
                         TodayScreen(onStartRecall = onStartRecall, refreshKey = todayRefreshKey)
                     }
 
-                    MainTab.Feed, MainTab.Ranking -> {
-                        Text(
-                            stringResource(Res.string.coming_soon),
-                            modifier = Modifier.align(Alignment.Center),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    MainTab.Feed -> {
+                        FeedScreen(onPersonClick = onPersonClick, onSearchClick = onSearchClick)
+                    }
+
+                    MainTab.Ranking -> {
+                        RankingScreen(onPersonClick = onPersonClick)
                     }
 
                     MainTab.Profile -> {
-                        SettingsScreen(onSignedOut = onSignedOut)
+                        ProfileScreen(username = null, onPersonClick = onPersonClick, onSettingsClick = onSettingsClick)
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package com.aranguriapps.learnwall.ui.navigation
 
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -13,7 +14,10 @@ import com.aranguriapps.learnwall.ui.screens.auth.AuthScreen
 import com.aranguriapps.learnwall.ui.screens.main.MainScaffold
 import com.aranguriapps.learnwall.ui.screens.onboarding.CreateProfileScreen
 import com.aranguriapps.learnwall.ui.screens.onboarding.FirstSubjectScreen
+import com.aranguriapps.learnwall.ui.screens.profile.ProfileScreen
 import com.aranguriapps.learnwall.ui.screens.recall.RecallScreen
+import com.aranguriapps.learnwall.ui.screens.search.SearchScreen
+import com.aranguriapps.learnwall.ui.screens.settings.SettingsScreen
 import com.aranguriapps.learnwall.ui.screens.splash.SplashDestination
 import com.aranguriapps.learnwall.ui.screens.splash.SplashScreen
 import com.aranguriapps.learnwall.ui.screens.welcome.WelcomeScreen
@@ -65,8 +69,31 @@ fun AppNavHost(
             val recallsDone by entry.savedStateHandle.getStateFlow(RECALLS_DONE_KEY, 0).collectAsStateWithLifecycle()
             MainScaffold(
                 onStartRecall = { navController.navigate(RecallRoute) },
-                onSignedOut = { navController.replaceAll(WelcomeRoute) },
+                onPersonClick = { navController.navigate(UserProfileRoute(it)) },
+                onSearchClick = { navController.navigate(SearchRoute) },
+                onSettingsClick = { navController.navigate(SettingsRoute) },
                 todayRefreshKey = recallsDone.takeIf { it > 0 },
+            )
+        }
+        composable<UserProfileRoute> { entry ->
+            ProfileScreen(
+                username = entry.toRoute<UserProfileRoute>().username,
+                onPersonClick = { navController.navigate(UserProfileRoute(it)) },
+                onBack = { navController.popBackStack() },
+                onSettingsClick = { navController.navigate(SettingsRoute) },
+                modifier = Modifier.safeDrawingPadding(),
+            )
+        }
+        composable<SearchRoute> {
+            SearchScreen(
+                onPersonClick = { navController.navigate(UserProfileRoute(it)) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable<SettingsRoute> {
+            SettingsScreen(
+                onSignedOut = { navController.replaceAll(WelcomeRoute) },
+                onBack = { navController.popBackStack() },
             )
         }
         composable<RecallRoute> {

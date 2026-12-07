@@ -24,3 +24,14 @@ data object MainRoute
 
 @Serializable
 data object RecallRoute
+
+@Serializable
+data class UserProfileRoute(
+    val username: String,
+)
+
+@Serializable
+data object SearchRoute
+
+@Serializable
+data object SettingsRoute

@@ -1,11 +1,15 @@
 package com.aranguriapps.learnwall.ui.screens.settings
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,14 +21,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.aranguriapps.learnwall.core.currentPlatform
 import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
 import com.aranguriapps.learnwall.ui.theme.Spacing
 import learnwall.shared.generated.resources.Res
+import learnwall.shared.generated.resources.action_back
 import learnwall.shared.generated.resources.action_ok
 import learnwall.shared.generated.resources.action_sign_out
+import learnwall.shared.generated.resources.ic_arrow_back
 import learnwall.shared.generated.resources.ic_help
 import learnwall.shared.generated.resources.ic_logout
 import learnwall.shared.generated.resources.ic_school
@@ -42,6 +49,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun SettingsScreen(
     onSignedOut: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
@@ -53,7 +61,7 @@ fun SettingsScreen(
             }
         }
     }
-    SettingsContent(onEvent = viewModel::onEvent, modifier = modifier)
+    SettingsContent(onEvent = viewModel::onEvent, onBack = onBack, modifier = modifier)
 }
 
 /** Points rules dialog, shared with the ranking screen. */
@@ -84,19 +92,33 @@ private fun InfoDialog(
 @Composable
 private fun SettingsContent(
     onEvent: (SettingsUiEvent) -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var showPoints by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
-    Column(modifier = modifier.widthIn(max = Spacing.maxContentWidth).fillMaxWidth().padding(Spacing.lg)) {
-        Text(
-            stringResource(Res.string.settings_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(bottom = Spacing.md),
-        )
-        SettingsRow(Res.drawable.ic_help, Res.string.settings_how_points, onClick = { showPoints = true })
-        SettingsRow(Res.drawable.ic_school, Res.string.settings_about, onClick = { showAbout = true })
-        SettingsRow(Res.drawable.ic_logout, Res.string.action_sign_out, onClick = { onEvent(SettingsUiEvent.SignOut) })
+    Column(
+        modifier = modifier.fillMaxSize().safeDrawingPadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(Modifier.widthIn(max = Spacing.maxContentWidth).fillMaxWidth().padding(Spacing.lg)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) {
+                    Icon(
+                        painterResource(Res.drawable.ic_arrow_back),
+                        contentDescription = stringResource(Res.string.action_back),
+                    )
+                }
+                Text(stringResource(Res.string.settings_title), style = MaterialTheme.typography.headlineSmall)
+            }
+            SettingsRow(Res.drawable.ic_help, Res.string.settings_how_points, onClick = { showPoints = true })
+            SettingsRow(Res.drawable.ic_school, Res.string.settings_about, onClick = { showAbout = true })
+            SettingsRow(
+                Res.drawable.ic_logout,
+                Res.string.action_sign_out,
+                onClick = { onEvent(SettingsUiEvent.SignOut) },
+            )
+        }
     }
     if (showPoints) HowPointsWorkDialog(onDismiss = { showPoints = false })
     if (showAbout) {
@@ -126,5 +148,5 @@ private fun SettingsRow(
 @Preview
 @Composable
 private fun SettingsContentPreview() {
-    LearnWallTheme { SettingsContent(onEvent = {}) }
+    LearnWallTheme { SettingsContent(onEvent = {}, onBack = {}) }
 }

@@ -16,13 +16,13 @@ Points, streaks and leaderboards keep you coming back, and they reward consisten
 > **Try it in 30 seconds:** open the app, tap **I already have an account → Try the demo account**
 > (`demo@learnwall.study` / `learnwall-demo`).
 
-| Today | New entry | Daily recall | Subject readiness | Study guide |
+| Onboarding | Today | New entry | Celebration | Daily recall |
 | --- | --- | --- | --- | --- |
-| ![Today](docs/screenshots/today.png) | ![New entry](docs/screenshots/new_entry.png) | ![Daily recall](docs/screenshots/recall.png) | ![Subject](docs/screenshots/subject.png) | ![Study guide](docs/screenshots/study_guide.png) |
+| ![Onboarding](docs/screenshots/welcome.png) | ![Today](docs/screenshots/today.png) | ![New entry](docs/screenshots/new_entry.png) | ![Celebration](docs/screenshots/celebration.png) | ![Daily recall](docs/screenshots/recall.png) |
 
-| Feed | Ranking | Profile and heatmap | Compendium |
-| --- | --- | --- | --- |
-| ![Feed](docs/screenshots/feed.png) | ![Ranking](docs/screenshots/ranking.png) | ![Profile](docs/screenshots/profile.png) | ![Compendium](docs/screenshots/compendium.png) |
+| Subject readiness | Study guide | Feed | Ranking | Profile and heatmap |
+| --- | --- | --- | --- | --- |
+| ![Subject](docs/screenshots/subject.png) | ![Study guide](docs/screenshots/study_guide.png) | ![Feed](docs/screenshots/feed.png) | ![Ranking](docs/screenshots/ranking.png) | ![Profile](docs/screenshots/profile.png) |
 
 On wide windows (tablets and desktop) the same shared UI switches to a navigation rail:
 
@@ -64,7 +64,8 @@ It is built on well known findings from learning research:
   search, public profiles with an activity heatmap and a learning wall filterable by subject.
 - **Leaderboards.** Global or by country, this week or all time, with a podium and your own position always visible.
 - **Polish.** Material 3 theme with dark mode, Plus Jakarta Sans, adaptive layout (bottom bar or navigation rail),
-  skeleton loading, empty and error states, animations on points, streaks, podium, heatmap and flashcards.
+  animated onboarding, confetti celebrations when you log, finish a recall or reach the podium, skeleton loading,
+  empty and error states, and animations on points, streaks, lists, the podium, the heatmap and flashcards.
 
 ## Judge's walkthrough
 
@@ -84,7 +85,8 @@ About five minutes, on any target. The demo account is shared, so you may see ch
 7. **Study guide.** Go back to Today, open *Databases* and tap *Generate study guide* to see a guide generated earlier.
    Try the flashcard quiz. Tap *Regenerate* to build a fresh one with AI.
 8. **Feed.** Notes from the people Jonathan follows. Tap 💡 to react, tap an author to open their profile and follow them.
-9. **Ranking.** Switch between *Global* and *Argentina*, *This week* and *All time*. Tap anyone to open their profile.
+9. **Ranking.** Switch between *Global* and *Argentina*, *This week* and *All time*. Jonathan is on the podium in
+   Argentina, which earns a small celebration. Tap anyone to open their profile.
 10. **Profile.** Stats, the 16-week activity heatmap (tap a cell) and the learning wall filtered by subject.
 11. **Another platform.** Sign in with the same account on Desktop or iOS: everything is in sync, and on a wide window
     the navigation moves to a rail.
@@ -150,13 +152,13 @@ Non-blank, non-import lines of Kotlin by source set:
 
 | Source set | Lines | Share |
 | --- | ---: | ---: |
-| `shared/commonMain` | 8,572 | **99.6%** |
+| `shared/commonMain` | 9,745 | **99.6%** |
 | `shared/androidMain` | 2 | |
 | `shared/iosMain` | 7 | |
 | `shared/jvmMain` | 6 | |
 | `androidApp` (entry point) | 14 | |
-| `desktopApp` (entry point) | 9 | |
-| `shared/commonTest` | 517 | tests run on JVM, Android and iOS |
+| `desktopApp` (entry point) | 15 | |
+| `shared/commonTest` | 521 | tests run on JVM, Android and iOS |
 
 The only `expect`/`actual` is `currentPlatform`: the platform name for *About* and whether the system can draw flag emoji.
 Ktor engines are just dependencies per source set; sessions are persisted by supabase-kt with multiplatform-settings

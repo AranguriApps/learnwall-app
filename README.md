@@ -18,7 +18,7 @@ keep your streak alive, recall older notes with spaced repetition and climb the 
 
 ## How to run
 
-Requirements: JDK 17, Android Studio with the Kotlin Multiplatform plugin, Xcode for iOS.
+Requirements: JDK 21, Android Studio with the Kotlin Multiplatform plugin, Xcode for iOS.
 No backend setup is needed: the app points to a deployed Supabase project and the publishable key is public by design
 (data is protected by row level security).
 

@@ -27,6 +27,7 @@ compose.desktop {
             vendor = "AranguriApps"
             macOS {
                 bundleID = "com.aranguriapps.learnwall.desktop"
+                iconFile.set(project.file("icons/LearnWall.icns"))
             }
         }
     }

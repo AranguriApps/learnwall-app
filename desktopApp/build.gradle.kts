@@ -21,8 +21,13 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.aranguriapps.learnwall"
+            packageName = "LearnWall"
             packageVersion = "1.0.0"
+            description = "A social learning journal with spaced recall and AI study guides"
+            vendor = "AranguriApps"
+            macOS {
+                bundleID = "com.aranguriapps.learnwall.desktop"
+            }
         }
     }
 }

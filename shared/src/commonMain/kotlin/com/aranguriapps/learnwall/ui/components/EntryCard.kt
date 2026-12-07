@@ -116,7 +116,11 @@ fun EntryCard(
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(
-            modifier = Modifier.padding(Spacing.lg).animateContentSize(),
+            // The reaction button already has a 48 dp touch target, so the bottom padding is smaller.
+            modifier =
+                Modifier
+                    .padding(start = Spacing.lg, top = Spacing.lg, end = Spacing.lg, bottom = Spacing.xs)
+                    .animateContentSize(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             Row(

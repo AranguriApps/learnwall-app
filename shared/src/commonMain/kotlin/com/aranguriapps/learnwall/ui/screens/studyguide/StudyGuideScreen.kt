@@ -1,6 +1,7 @@
 package com.aranguriapps.learnwall.ui.screens.studyguide
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,11 +31,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -70,9 +74,11 @@ import learnwall.shared.generated.resources.guide_open_questions
 import learnwall.shared.generated.resources.guide_quiz
 import learnwall.shared.generated.resources.guide_quiz_done
 import learnwall.shared.generated.resources.guide_quiz_progress
+import learnwall.shared.generated.resources.guide_read_more
 import learnwall.shared.generated.resources.guide_regenerate
 import learnwall.shared.generated.resources.guide_restart_quiz
 import learnwall.shared.generated.resources.guide_review_again
+import learnwall.shared.generated.resources.guide_show_less
 import learnwall.shared.generated.resources.guide_summary
 import learnwall.shared.generated.resources.guide_tap_to_reveal
 import learnwall.shared.generated.resources.guide_title
@@ -183,11 +189,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guideSections(
     onEvent: (StudyGuideUiEvent) -> Unit,
 ) {
     item { SectionTitle(stringResource(Res.string.guide_summary)) }
-    item {
-        Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.tertiaryContainer) {
-            Text(guide.summary, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(Spacing.lg))
-        }
-    }
+    item { SummaryCard(guide.summary) }
     item { SectionTitle(stringResource(Res.string.guide_quiz)) }
     item { QuizSection(questions = guide.quiz, quiz = quiz, onEvent = onEvent) }
     item { SectionTitle(stringResource(Res.string.guide_key_concepts)) }
@@ -213,6 +215,39 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guideSections(
             TextButton(
                 onClick = { onEvent(StudyGuideUiEvent.Generate) },
             ) { Text(stringResource(Res.string.guide_regenerate)) }
+        }
+    }
+}
+
+private const val SUMMARY_COLLAPSED_LINES = 6
+
+@Composable
+private fun SummaryCard(
+    summary: String,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Surface(
+        onClick = { expanded = !expanded },
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(
+            Modifier.padding(Spacing.lg).animateContentSize(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+        ) {
+            Text(
+                summary,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = if (expanded) Int.MAX_VALUE else SUMMARY_COLLAPSED_LINES,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                stringResource(if (expanded) Res.string.guide_show_less else Res.string.guide_read_more),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.tertiary,
+            )
         }
     }
 }

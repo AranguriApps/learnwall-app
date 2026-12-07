@@ -56,7 +56,6 @@ import learnwall.shared.generated.resources.entry_still_unclear
 import learnwall.shared.generated.resources.ic_arrow_back
 import learnwall.shared.generated.resources.ic_auto_awesome
 import learnwall.shared.generated.resources.ic_menu_book
-import learnwall.shared.generated.resources.readiness_cta_guide
 import learnwall.shared.generated.resources.readiness_cta_log
 import learnwall.shared.generated.resources.readiness_cta_recall
 import learnwall.shared.generated.resources.readiness_tip_guide
@@ -283,18 +282,21 @@ private fun ReadinessCard(
                 ),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            LearnWallButton(
-                text =
-                    stringResource(
-                        when (readiness.tip) {
-                            ReadinessTip.LogMore -> Res.string.readiness_cta_log
-                            ReadinessTip.GenerateGuide -> Res.string.readiness_cta_guide
-                            ReadinessTip.DoRecall -> Res.string.readiness_cta_recall
-                        },
-                    ),
-                onClick = onTipAction,
-                outlined = true,
-            )
+            // The study guide already has its own button right below this card.
+            if (readiness.tip != ReadinessTip.GenerateGuide) {
+                LearnWallButton(
+                    text =
+                        stringResource(
+                            if (readiness.tip == ReadinessTip.LogMore) {
+                                Res.string.readiness_cta_log
+                            } else {
+                                Res.string.readiness_cta_recall
+                            },
+                        ),
+                    onClick = onTipAction,
+                    outlined = true,
+                )
+            }
         }
     }
 }

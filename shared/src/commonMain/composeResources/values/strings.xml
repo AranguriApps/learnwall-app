@@ -259,4 +259,6 @@
     <string name="guide_error">We couldn't build your study guide right now.</string>
     <string name="guide_not_enough">Log at least 3 entries in this subject to generate a study guide.</string>
     <string name="guide_open_compendium">Open compendium instead</string>
+    <string name="guide_read_more">Read more</string>
+    <string name="guide_show_less">Show less</string>
 </resources>

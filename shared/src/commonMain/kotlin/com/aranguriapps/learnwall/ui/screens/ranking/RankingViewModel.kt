@@ -21,7 +21,7 @@ data class RankingUiState(
     val myId: String? = null,
     val myCountry: String? = null,
     val countryScope: Boolean = false,
-    val period: LeaderboardPeriod = LeaderboardPeriod.Week,
+    val period: LeaderboardPeriod = LeaderboardPeriod.AllTime,
     val isLoading: Boolean = true,
     val entries: List<LeaderboardEntry> = emptyList(),
     val error: UiError? = null,

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,6 +53,9 @@ private const val DAYS = 7
 private const val GAP_RATIO = 0.18f
 private const val APPEAR_MS = 600
 
+/** Keeps cells at a readable size on wide windows. */
+private val HEATMAP_MAX_WIDTH = 560.dp
+
 /**
  * GitHub style activity grid: one column per week (oldest on the left), one row per weekday,
  * and four greens for 0, 1, 2 and 3+ entries. Tapping a cell shows its date and count.
@@ -75,6 +79,8 @@ fun ActivityHeatmap(
         Canvas(
             modifier =
                 Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .widthIn(max = HEATMAP_MAX_WIDTH)
                     .fillMaxWidth()
                     .aspectRatio(weeks.toFloat() / DAYS)
                     .semantics { contentDescription = "$total entries in the last $weeks weeks" }

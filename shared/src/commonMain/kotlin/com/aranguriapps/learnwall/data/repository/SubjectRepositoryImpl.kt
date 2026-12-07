@@ -18,9 +18,13 @@ private const val SUBJECTS = "subjects"
 class SubjectRepositoryImpl(
     private val client: SupabaseClient,
 ) : SubjectRepository {
-    override suspend fun getMySubjects(): Result<List<Subject>> =
+    override suspend fun getMySubjects(): Result<List<Subject>> {
+        val userId = client.auth.currentUserOrNull()?.id ?: return Result.failure(DomainError.Unauthorized())
+        return getSubjectsOf(userId)
+    }
+
+    override suspend fun getSubjectsOf(userId: String): Result<List<Subject>> =
         runCatchingDomain {
-            val userId = client.auth.currentUserOrNull()?.id ?: throw DomainError.Unauthorized()
             client
                 .from(SUBJECTS)
                 .select {

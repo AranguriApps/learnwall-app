@@ -18,7 +18,7 @@
     <string name="welcome_title_2">Your notes become a study guide.</string>
     <string name="welcome_body_2">When the exam comes, LearnWall turns everything you logged into a summary and a quiz.</string>
     <string name="welcome_title_3">Grow together.</string>
-    <string name="welcome_body_3">Follow classmates, keep your streak alive and climb your country\'s leaderboard.</string>
+    <string name="welcome_body_3">Follow classmates, keep your streak alive and climb your country's leaderboard.</string>
     <string name="welcome_get_started">Get started</string>
     <string name="welcome_have_account">I already have an account</string>
 
@@ -33,9 +33,10 @@
     <string name="auth_sign_up">Sign up</string>
     <string name="auth_sign_in">Sign in</string>
     <string name="auth_switch_to_sign_in">Already have an account? Sign in</string>
+    <string name="auth_try_demo">Try the demo account</string>
     <string name="auth_switch_to_sign_up">New here? Create an account</string>
 
-    <string name="home_signed_in">You\'re signed in.</string>
+    <string name="home_signed_in">You're signed in.</string>
     <string name="action_sign_out">Sign out</string>
 
     <string name="profile_title">Create your profile</string>

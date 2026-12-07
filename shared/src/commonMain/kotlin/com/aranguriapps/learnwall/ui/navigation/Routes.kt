@@ -17,4 +17,7 @@ data class AuthRoute(
 data object CreateProfileRoute
 
 @Serializable
+data object FirstSubjectRoute
+
+@Serializable
 data object HomeRoute

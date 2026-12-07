@@ -57,4 +57,23 @@
     <string name="profile_avatar_color_option">Color %1$d</string>
     <string name="profile_loading_error">We couldn't load your profile.</string>
     <string name="action_close">Close</string>
+
+    <string name="subject_title">What are you learning right now?</string>
+    <string name="subject_subtitle">Add the courses or topics you want to log. You can add more later.</string>
+    <string name="subject_name">Subject name</string>
+    <string name="subject_kind_course">University course</string>
+    <string name="subject_kind_self_study">Self-study</string>
+    <string name="subject_exam_date">Exam date (optional)</string>
+    <string name="subject_exam_on">Exam on %1$s</string>
+    <string name="subject_add">Add subject</string>
+    <string name="subject_remove">Remove %1$s</string>
+    <string name="subject_start">Start growing</string>
+    <string name="subject_suggestion_1">Operating Systems</string>
+    <string name="subject_suggestion_2">Linear Algebra</string>
+    <string name="subject_suggestion_3">Databases</string>
+    <string name="subject_suggestion_4">Kotlin</string>
+    <string name="subject_suggestion_5">English</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
 </resources>

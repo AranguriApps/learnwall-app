@@ -3,11 +3,14 @@ package com.aranguriapps.learnwall.di
 import com.aranguriapps.learnwall.data.remote.createLearnWallSupabaseClient
 import com.aranguriapps.learnwall.data.repository.AuthRepositoryImpl
 import com.aranguriapps.learnwall.data.repository.ProfileRepositoryImpl
+import com.aranguriapps.learnwall.data.repository.SubjectRepositoryImpl
 import com.aranguriapps.learnwall.domain.repository.AuthRepository
 import com.aranguriapps.learnwall.domain.repository.ProfileRepository
+import com.aranguriapps.learnwall.domain.repository.SubjectRepository
 import com.aranguriapps.learnwall.ui.screens.auth.AuthViewModel
 import com.aranguriapps.learnwall.ui.screens.home.HomeViewModel
 import com.aranguriapps.learnwall.ui.screens.onboarding.CreateProfileViewModel
+import com.aranguriapps.learnwall.ui.screens.onboarding.FirstSubjectViewModel
 import com.aranguriapps.learnwall.ui.screens.splash.SplashViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.singleOf
@@ -21,6 +24,7 @@ private val dataModule =
         single { createLearnWallSupabaseClient() }
         singleOf(::AuthRepositoryImpl) bind AuthRepository::class
         singleOf(::ProfileRepositoryImpl) bind ProfileRepository::class
+        singleOf(::SubjectRepositoryImpl) bind SubjectRepository::class
     }
 
 private val viewModelModule =
@@ -28,6 +32,7 @@ private val viewModelModule =
         viewModelOf(::SplashViewModel)
         viewModel { params -> AuthViewModel(isSignUp = params.get(), authRepository = get()) }
         viewModel { CreateProfileViewModel(profileRepository = get()) }
+        viewModelOf(::FirstSubjectViewModel)
         viewModelOf(::HomeViewModel)
     }
 

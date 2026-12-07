@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.aranguriapps.learnwall.domain.model.SessionState
 import com.aranguriapps.learnwall.domain.repository.AuthRepository
 import com.aranguriapps.learnwall.domain.repository.ProfileRepository
+import com.aranguriapps.learnwall.domain.repository.SubjectRepository
 import com.aranguriapps.learnwall.ui.common.UiError
 import com.aranguriapps.learnwall.ui.common.toUiError
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-enum class SplashDestination { Welcome, CreateProfile, Home }
+enum class SplashDestination { Welcome, CreateProfile, FirstSubject, Home }
 
 data class SplashUiState(
     val destination: SplashDestination? = null,
@@ -27,6 +28,7 @@ sealed interface SplashUiEvent {
 class SplashViewModel(
     private val authRepository: AuthRepository,
     private val profileRepository: ProfileRepository,
+    private val subjectRepository: SubjectRepository,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SplashUiState())
     val state: StateFlow<SplashUiState> = _state.asStateFlow()
@@ -41,6 +43,14 @@ class SplashViewModel(
         }
     }
 
+    /** Signed in people finish onboarding (profile, then at least one subject) before reaching home. */
+    private suspend fun resolveOnboarding(): Result<SplashDestination> {
+        val profile = profileRepository.getMyProfile().getOrElse { return Result.failure(it) }
+        if (profile == null) return Result.success(SplashDestination.CreateProfile)
+        val subjects = subjectRepository.getMySubjects().getOrElse { return Result.failure(it) }
+        return Result.success(if (subjects.isEmpty()) SplashDestination.FirstSubject else SplashDestination.Home)
+    }
+
     private fun resolve() {
         _state.value = SplashUiState()
         viewModelScope.launch {
@@ -49,14 +59,11 @@ class SplashViewModel(
                 _state.value = SplashUiState(destination = SplashDestination.Welcome)
                 return@launch
             }
-            profileRepository
-                .getMyProfile()
-                .onSuccess { profile ->
-                    val destination = if (profile == null) SplashDestination.CreateProfile else SplashDestination.Home
-                    _state.value = SplashUiState(destination = destination)
-                }.onFailure { error ->
-                    _state.value = SplashUiState(error = error.toUiError())
-                }
+            _state.value =
+                resolveOnboarding().fold(
+                    onSuccess = { SplashUiState(destination = it) },
+                    onFailure = { SplashUiState(error = it.toUiError()) },
+                )
         }
     }
 }

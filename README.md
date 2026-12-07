@@ -13,6 +13,8 @@ in your own words. LearnWall turns those notes into a learning system: it brings
 tracks how **ready you are for each exam**, and turns everything you wrote into an **AI study guide** with a quiz.
 Points, streaks and leaderboards keep you coming back, and they reward consistency, not volume.
 
+**📦 [Download the Android APK and the macOS app](https://github.com/AranguriApps/learnwall-app/releases/latest)**
+
 > **Try it in 30 seconds:** open the app, tap **I already have an account → Try the demo account**
 > (`demo@learnwall.study` / `learnwall-demo`).
 

@@ -56,7 +56,12 @@ object ScoreCalculator {
     ): UserScore {
         val todayN = today.toEpochDays()
         val joinedN = joined.toEpochDays()
-        val days = activeDays.map { it.toEpochDays() }.filter { it <= todayN }.sorted().toSet()
+        val days =
+            activeDays
+                .map { it.toEpochDays() }
+                .filter { it <= todayN }
+                .sorted()
+                .toSet()
 
         val runs = runsOf(days)
         val bonus = runs.sumOf { it.length / STREAK_BONUS_EVERY_DAYS } * STREAK_BONUS_POINTS
@@ -88,15 +93,22 @@ object ScoreCalculator {
             activeDays = days.size,
             missedDays = missed,
             loggedToday = loggedToday,
-            status =
-                when {
-                    loggedToday -> StreakStatus.LoggedToday
-                    current > 0 -> StreakStatus.AtRisk
-                    days.isNotEmpty() -> StreakStatus.StartNew
-                    else -> StreakStatus.FirstEntry
-                },
+            status = statusOf(loggedToday, current, days.size),
         )
     }
+
+    /** Streak status from already computed stats (for example the server's `user_stats`). */
+    fun statusOf(
+        loggedToday: Boolean,
+        currentStreak: Int,
+        activeDays: Int,
+    ): StreakStatus =
+        when {
+            loggedToday -> StreakStatus.LoggedToday
+            currentStreak > 0 -> StreakStatus.AtRisk
+            activeDays > 0 -> StreakStatus.StartNew
+            else -> StreakStatus.FirstEntry
+        }
 
     private data class Run(
         val length: Int,

@@ -10,4 +10,7 @@ interface EntryRepository {
 
     /** The signed in user's entries written on or after [since], newest first. */
     suspend fun getMyEntriesSince(since: LocalDate): Result<List<Entry>>
+
+    /** Every entry of one of the user's subjects, oldest first. */
+    suspend fun getSubjectEntries(subjectId: String): Result<List<Entry>>
 }

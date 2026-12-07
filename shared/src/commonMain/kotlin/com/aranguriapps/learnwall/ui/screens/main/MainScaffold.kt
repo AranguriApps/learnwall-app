@@ -61,6 +61,7 @@ fun MainScaffold(
     onPersonClick: (String) -> Unit,
     onSearchClick: () -> Unit,
     onSettingsClick: () -> Unit,
+    onSubjectClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     todayRefreshKey: Any? = null,
 ) {
@@ -112,7 +113,11 @@ fun MainScaffold(
             Box(modifier = Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 when (tab) {
                     MainTab.Today -> {
-                        TodayScreen(onStartRecall = onStartRecall, refreshKey = todayRefreshKey)
+                        TodayScreen(
+                            onStartRecall = onStartRecall,
+                            onSubjectClick = onSubjectClick,
+                            refreshKey = todayRefreshKey,
+                        )
                     }
 
                     MainTab.Feed -> {
@@ -124,7 +129,12 @@ fun MainScaffold(
                     }
 
                     MainTab.Profile -> {
-                        ProfileScreen(username = null, onPersonClick = onPersonClick, onSettingsClick = onSettingsClick)
+                        ProfileScreen(
+                            username = null,
+                            onPersonClick = onPersonClick,
+                            onSettingsClick = onSettingsClick,
+                            onSubjectClick = onSubjectClick,
+                        )
                     }
                 }
             }

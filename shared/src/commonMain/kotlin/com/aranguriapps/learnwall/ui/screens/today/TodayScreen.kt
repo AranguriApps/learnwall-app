@@ -77,6 +77,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun TodayScreen(
     onStartRecall: () -> Unit,
+    onSubjectClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     refreshKey: Any? = null,
     viewModel: TodayViewModel = koinViewModel(),
@@ -85,7 +86,13 @@ fun TodayScreen(
     LaunchedEffect(refreshKey) {
         if (refreshKey != null) viewModel.onEvent(TodayUiEvent.Refresh)
     }
-    TodayContent(state = state, onEvent = viewModel::onEvent, onStartRecall = onStartRecall, modifier = modifier)
+    TodayContent(
+        state = state,
+        onEvent = viewModel::onEvent,
+        onStartRecall = onStartRecall,
+        onSubjectClick = onSubjectClick,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -93,6 +100,7 @@ private fun TodayContent(
     state: TodayUiState,
     onEvent: (TodayUiEvent) -> Unit,
     onStartRecall: () -> Unit,
+    onSubjectClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -116,7 +124,12 @@ private fun TodayContent(
             }
 
             is TodayUiState.Content -> {
-                LoadedToday(state = state, onEvent = onEvent, onStartRecall = onStartRecall)
+                LoadedToday(
+                    state = state,
+                    onEvent = onEvent,
+                    onStartRecall = onStartRecall,
+                    onSubjectClick = onSubjectClick,
+                )
             }
         }
     }
@@ -127,6 +140,7 @@ private fun LoadedToday(
     state: TodayUiState.Content,
     onEvent: (TodayUiEvent) -> Unit,
     onStartRecall: () -> Unit,
+    onSubjectClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val content = state.content
@@ -177,14 +191,25 @@ private fun LoadedToday(
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                         items(content.exams, key = { it.subject.id }) { exam ->
-                            ExamCountdownCard(exam.subject, exam.daysLeft, exam.entryCount)
+                            ExamCountdownCard(
+                                subject = exam.subject,
+                                daysLeft = exam.daysLeft,
+                                entryCount = exam.entryCount,
+                                readiness = exam.readiness,
+                                onClick = { onSubjectClick(exam.subject.id) },
+                            )
                         }
                     }
                 }
             }
             item { SectionTitle(stringResource(Res.string.today_subjects)) }
             items(content.subjects, key = { it.subject.id }) { summary ->
-                SubjectCard(summary.subject, summary.entryCount, summary.lastEntry)
+                SubjectCard(
+                    subject = summary.subject,
+                    entryCount = summary.entryCount,
+                    lastEntry = summary.lastEntry,
+                    onClick = { onSubjectClick(summary.subject.id) },
+                )
             }
         }
         SnackbarHost(snackbarHost, modifier = Modifier.align(Alignment.BottomCenter))
@@ -325,6 +350,7 @@ private fun TodayContentPreview() {
                 ),
             onEvent = {},
             onStartRecall = {},
+            onSubjectClick = {},
         )
     }
 }

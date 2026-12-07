@@ -35,3 +35,18 @@ data object SearchRoute
 
 @Serializable
 data object SettingsRoute
+
+@Serializable
+data class SubjectRoute(
+    val subjectId: String,
+)
+
+@Serializable
+data class CompendiumRoute(
+    val subjectId: String,
+)
+
+@Serializable
+data class StudyGuideRoute(
+    val subjectId: String,
+)

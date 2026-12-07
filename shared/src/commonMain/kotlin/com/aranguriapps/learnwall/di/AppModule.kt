@@ -11,6 +11,7 @@ import com.aranguriapps.learnwall.data.repository.PeopleRepositoryImpl
 import com.aranguriapps.learnwall.data.repository.ProfileRepositoryImpl
 import com.aranguriapps.learnwall.data.repository.ReviewRepositoryImpl
 import com.aranguriapps.learnwall.data.repository.StatsRepositoryImpl
+import com.aranguriapps.learnwall.data.repository.StudyGuideRepositoryImpl
 import com.aranguriapps.learnwall.data.repository.SubjectRepositoryImpl
 import com.aranguriapps.learnwall.domain.recall.RecallQueueLoader
 import com.aranguriapps.learnwall.domain.repository.AuthRepository
@@ -21,9 +22,11 @@ import com.aranguriapps.learnwall.domain.repository.PeopleRepository
 import com.aranguriapps.learnwall.domain.repository.ProfileRepository
 import com.aranguriapps.learnwall.domain.repository.ReviewRepository
 import com.aranguriapps.learnwall.domain.repository.StatsRepository
+import com.aranguriapps.learnwall.domain.repository.StudyGuideRepository
 import com.aranguriapps.learnwall.domain.repository.SubjectRepository
 import com.aranguriapps.learnwall.ui.screens.auth.AuthViewModel
 import com.aranguriapps.learnwall.ui.screens.auth.DemoCredentials
+import com.aranguriapps.learnwall.ui.screens.compendium.CompendiumViewModel
 import com.aranguriapps.learnwall.ui.screens.entry.NewEntryViewModel
 import com.aranguriapps.learnwall.ui.screens.feed.FeedViewModel
 import com.aranguriapps.learnwall.ui.screens.onboarding.CreateProfileViewModel
@@ -34,6 +37,8 @@ import com.aranguriapps.learnwall.ui.screens.recall.RecallViewModel
 import com.aranguriapps.learnwall.ui.screens.search.SearchViewModel
 import com.aranguriapps.learnwall.ui.screens.settings.SettingsViewModel
 import com.aranguriapps.learnwall.ui.screens.splash.SplashViewModel
+import com.aranguriapps.learnwall.ui.screens.studyguide.StudyGuideViewModel
+import com.aranguriapps.learnwall.ui.screens.subject.SubjectViewModel
 import com.aranguriapps.learnwall.ui.screens.today.TodayViewModel
 import com.russhwolf.settings.Settings
 import org.koin.core.module.Module
@@ -56,6 +61,7 @@ private val dataModule =
         singleOf(::FeedRepositoryImpl) bind FeedRepository::class
         singleOf(::FollowRepositoryImpl) bind FollowRepository::class
         singleOf(::PeopleRepositoryImpl) bind PeopleRepository::class
+        singleOf(::StudyGuideRepositoryImpl) bind StudyGuideRepository::class
         single { AppPreferences(Settings()) }
         factoryOf(::RecallQueueLoader)
     }
@@ -79,6 +85,9 @@ private val viewModelModule =
         viewModelOf(::FeedViewModel)
         viewModelOf(::SearchViewModel)
         viewModelOf(::RankingViewModel)
+        viewModel { params -> SubjectViewModel(params.get(), get(), get(), get(), get()) }
+        viewModel { params -> CompendiumViewModel(params.get(), get(), get()) }
+        viewModel { params -> StudyGuideViewModel(params.get(), get(), get(), get()) }
         viewModel { params -> ProfileViewModel(params.getOrNull(), get(), get(), get(), get(), get(), get()) }
     }
 

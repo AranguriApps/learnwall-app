@@ -1,6 +1,7 @@
 package com.aranguriapps.learnwall.domain.model
 
 import kotlinx.datetime.LocalDate
+import kotlin.time.Instant
 
 enum class SubjectKind { Course, SelfStudy }
 
@@ -12,6 +13,7 @@ data class Subject(
     val icon: String,
     val examDate: LocalDate?,
     val archived: Boolean,
+    val createdAt: Instant? = null,
 )
 
 data class NewSubject(

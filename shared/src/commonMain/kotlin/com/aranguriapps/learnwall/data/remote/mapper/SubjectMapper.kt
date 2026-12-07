@@ -28,6 +28,7 @@ internal fun SubjectDto.toDomain(): Subject =
         icon = icon,
         examDate = examDate,
         archived = archived,
+        createdAt = createdAt,
     )
 
 internal fun NewSubject.toDto(): NewSubjectDto =

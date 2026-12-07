@@ -200,4 +200,63 @@
     <string name="profile_settings">Settings</string>
     <string name="profile_not_found">We couldn't find this learner.</string>
     <string name="load_more_error">Couldn't load more. Tap to retry.</string>
+
+    <string name="readiness_needs_work">Needs work</string>
+    <string name="readiness_on_track">On track</string>
+    <string name="readiness_exam_ready">Exam ready</string>
+    <string name="readiness_title">Exam readiness</string>
+    <string name="readiness_coverage">Coverage</string>
+    <string name="readiness_confidence">Confidence</string>
+    <string name="readiness_recall">Recall</string>
+    <string name="readiness_tip_log">Log this subject at least 3 times a week.</string>
+    <string name="readiness_tip_guide">Your confidence is low here. Generate a study guide.</string>
+    <string name="readiness_tip_recall">You're forgetting older notes. Do your daily recall.</string>
+    <string name="readiness_cta_log">Log an entry</string>
+    <string name="readiness_cta_guide">Generate study guide</string>
+    <string name="readiness_cta_recall">Start recall</string>
+    <string name="readiness_percent">%1$d%</string>
+
+    <string name="subject_course">University course</string>
+    <string name="subject_self_study">Self-study</string>
+    <string name="subject_exam_in">Exam in %1$d days</string>
+    <string name="subject_exam_today">Exam today</string>
+    <string name="subject_entries">Entries</string>
+    <string name="subject_active_days">Active days</string>
+    <string name="subject_avg_confidence">Avg. confidence</string>
+    <string name="subject_compendium">Compendium</string>
+    <string name="subject_generate_guide">Generate study guide</string>
+    <string name="subject_timeline">Timeline</string>
+    <string name="subject_no_entries">No entries yet. Log what you learn and it will show up here.</string>
+
+    <string name="compendium_title">Compendium</string>
+    <string name="compendium_range">%1$d entries · %2$s – %3$s</string>
+    <string name="compendium_week_of">Week of %1$s</string>
+    <string name="compendium_open_questions">Open questions</string>
+    <string name="compendium_copy">Copy as Markdown</string>
+    <string name="compendium_copied">Copied to clipboard</string>
+    <string name="compendium_empty">Nothing here yet. Your entries for this subject will be grouped by week.</string>
+
+    <string name="guide_title">Study guide</string>
+    <string name="guide_loading_1">Reading your %1$d entries…</string>
+    <string name="guide_loading_2">Finding key concepts…</string>
+    <string name="guide_loading_3">Writing your quiz…</string>
+    <string name="guide_summary">Summary</string>
+    <string name="guide_key_concepts">Key concepts</string>
+    <string name="guide_glossary">Glossary</string>
+    <string name="guide_quiz">Quiz</string>
+    <string name="guide_quiz_progress">%1$d/%2$d</string>
+    <string name="guide_tap_to_reveal">Tap to reveal the answer</string>
+    <string name="guide_got_it">Got it</string>
+    <string name="guide_review_again">Review again</string>
+    <string name="guide_quiz_done">Quiz done · %1$d/%2$d got it</string>
+    <string name="guide_restart_quiz">Restart quiz</string>
+    <string name="guide_open_questions">Your open questions</string>
+    <string name="guide_hint">Hint: %1$s</string>
+    <string name="guide_footer">Generated from %1$d entries · %2$s – %3$s</string>
+    <string name="guide_regenerate">Regenerate</string>
+    <string name="guide_generate">Generate study guide</string>
+    <string name="guide_intro">LearnWall reads every note you wrote for %1$s and turns it into a summary, key concepts, a glossary and a quiz.</string>
+    <string name="guide_error">We couldn't build your study guide right now.</string>
+    <string name="guide_not_enough">Log at least 3 entries in this subject to generate a study guide.</string>
+    <string name="guide_open_compendium">Open compendium instead</string>
 </resources>

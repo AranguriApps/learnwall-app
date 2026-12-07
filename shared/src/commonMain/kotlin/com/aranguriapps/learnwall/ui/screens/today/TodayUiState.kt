@@ -1,6 +1,7 @@
 package com.aranguriapps.learnwall.ui.screens.today
 
 import com.aranguriapps.learnwall.domain.model.Subject
+import com.aranguriapps.learnwall.domain.readiness.Readiness
 import com.aranguriapps.learnwall.domain.scoring.StreakStatus
 import com.aranguriapps.learnwall.ui.common.UiError
 import kotlinx.datetime.LocalDate
@@ -24,6 +25,7 @@ data class UpcomingExam(
     val subject: Subject,
     val daysLeft: Int,
     val entryCount: Int,
+    val readiness: Readiness? = null,
 )
 
 data class RecallSummary(

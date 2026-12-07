@@ -24,6 +24,7 @@ import com.aranguriapps.learnwall.core.formatShort
 import com.aranguriapps.learnwall.domain.model.Subject
 import com.aranguriapps.learnwall.domain.model.SubjectIcons
 import com.aranguriapps.learnwall.domain.model.SubjectKind
+import com.aranguriapps.learnwall.domain.readiness.Readiness
 import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
 import com.aranguriapps.learnwall.ui.theme.Spacing
 import com.aranguriapps.learnwall.ui.theme.paletteColor
@@ -75,9 +76,11 @@ fun SubjectCard(
     subject: Subject,
     entryCount: Int,
     lastEntry: LocalDate?,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Surface(
+        onClick = onClick,
         shape = MaterialTheme.shapes.large,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         color = MaterialTheme.colorScheme.surface,
@@ -114,10 +117,13 @@ fun ExamCountdownCard(
     subject: Subject,
     daysLeft: Int,
     entryCount: Int,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    readiness: Readiness? = null,
 ) {
     val color = paletteColor(subject.color)
     Surface(
+        onClick = onClick,
         shape = MaterialTheme.shapes.large,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         color = MaterialTheme.colorScheme.surface,
@@ -141,6 +147,20 @@ fun ExamCountdownCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            readiness?.let {
+                Row(
+                    modifier = Modifier.padding(top = Spacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                ) {
+                    ReadinessRing(it, size = 40.dp, strokeWidth = 4.dp, textStyle = MaterialTheme.typography.labelSmall)
+                    Text(
+                        readinessLabel(it.level),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = readinessColor(it.level),
+                    )
+                }
+            }
         }
     }
 }
@@ -153,8 +173,8 @@ private val previewSubject =
 private fun SubjectCardsPreview() {
     LearnWallTheme {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            SubjectCard(previewSubject, entryCount = 9, lastEntry = LocalDate(2026, 12, 6))
-            ExamCountdownCard(previewSubject, daysLeft = 12, entryCount = 9)
+            SubjectCard(previewSubject, entryCount = 9, lastEntry = LocalDate(2026, 12, 6), onClick = {})
+            ExamCountdownCard(previewSubject, daysLeft = 12, entryCount = 9, onClick = {})
             Icon(painterResource(Res.drawable.ic_menu_book), contentDescription = null)
         }
     }

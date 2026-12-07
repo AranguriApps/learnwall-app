@@ -7,8 +7,10 @@ import com.aranguriapps.learnwall.core.timeZoneOrSystem
 import com.aranguriapps.learnwall.core.today
 import com.aranguriapps.learnwall.domain.model.ActivityDay
 import com.aranguriapps.learnwall.domain.model.Entry
+import com.aranguriapps.learnwall.domain.model.Review
 import com.aranguriapps.learnwall.domain.model.Subject
 import com.aranguriapps.learnwall.domain.model.UserStats
+import com.aranguriapps.learnwall.domain.readiness.ReadinessCalculator
 import com.aranguriapps.learnwall.domain.recall.RECALL_ENTRY_WINDOW_DAYS
 import com.aranguriapps.learnwall.domain.recall.RecallQueueLoader
 import com.aranguriapps.learnwall.domain.repository.EntryRepository
@@ -137,6 +139,7 @@ class TodayViewModel(
                     activity = activityAsync.await(),
                     subjects = subjects,
                     entries = entries,
+                    reviews = recall.reviews,
                     recall =
                         RecallSummary(
                             dueCount = recall.cards.size,
@@ -155,6 +158,7 @@ class TodayViewModel(
         activity: List<ActivityDay>,
         subjects: List<Subject>,
         entries: List<Entry>,
+        reviews: List<Review>,
         recall: RecallSummary,
     ): TodayContent {
         val hour = clock.now().toLocalDateTime(zone).hour
@@ -178,7 +182,19 @@ class TodayViewModel(
                         val exam = subject.examDate ?: return@mapNotNull null
                         val daysLeft = (exam.toEpochDays() - today.toEpochDays()).toInt()
                         if (daysLeft < 0) return@mapNotNull null
-                        UpcomingExam(subject, daysLeft, entriesBySubject[subject.id].orEmpty().size)
+                        val subjectEntries = entriesBySubject[subject.id].orEmpty()
+                        UpcomingExam(
+                            subject = subject,
+                            daysLeft = daysLeft,
+                            entryCount = subjectEntries.size,
+                            readiness =
+                                ReadinessCalculator.calculate(
+                                    entries = subjectEntries,
+                                    reviews = reviews,
+                                    today = today,
+                                    subjectCreated = subject.createdAt?.toLocalDateTime(zone)?.date,
+                                ),
+                        )
                     }.sortedBy { it.daysLeft },
             subjects =
                 subjects.map { subject ->

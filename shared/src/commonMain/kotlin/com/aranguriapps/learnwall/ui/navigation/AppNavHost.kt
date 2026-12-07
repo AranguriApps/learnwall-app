@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.aranguriapps.learnwall.ui.screens.auth.AuthScreen
+import com.aranguriapps.learnwall.ui.screens.compendium.CompendiumScreen
 import com.aranguriapps.learnwall.ui.screens.main.MainScaffold
 import com.aranguriapps.learnwall.ui.screens.onboarding.CreateProfileScreen
 import com.aranguriapps.learnwall.ui.screens.onboarding.FirstSubjectScreen
@@ -20,6 +21,8 @@ import com.aranguriapps.learnwall.ui.screens.search.SearchScreen
 import com.aranguriapps.learnwall.ui.screens.settings.SettingsScreen
 import com.aranguriapps.learnwall.ui.screens.splash.SplashDestination
 import com.aranguriapps.learnwall.ui.screens.splash.SplashScreen
+import com.aranguriapps.learnwall.ui.screens.studyguide.StudyGuideScreen
+import com.aranguriapps.learnwall.ui.screens.subject.SubjectScreen
 import com.aranguriapps.learnwall.ui.screens.welcome.WelcomeScreen
 
 /** Bumped by the recall session so Today reloads its recall card and points. */
@@ -72,6 +75,7 @@ fun AppNavHost(
                 onPersonClick = { navController.navigate(UserProfileRoute(it)) },
                 onSearchClick = { navController.navigate(SearchRoute) },
                 onSettingsClick = { navController.navigate(SettingsRoute) },
+                onSubjectClick = { navController.navigate(SubjectRoute(it)) },
                 todayRefreshKey = recallsDone.takeIf { it > 0 },
             )
         }
@@ -88,6 +92,32 @@ fun AppNavHost(
             SearchScreen(
                 onPersonClick = { navController.navigate(UserProfileRoute(it)) },
                 onBack = { navController.popBackStack() },
+            )
+        }
+        composable<SubjectRoute> { entry ->
+            val subjectId = entry.toRoute<SubjectRoute>().subjectId
+            SubjectScreen(
+                subjectId = subjectId,
+                onBack = { navController.popBackStack() },
+                onCompendiumClick = { navController.navigate(CompendiumRoute(subjectId)) },
+                onStudyGuideClick = { navController.navigate(StudyGuideRoute(subjectId)) },
+                onStartRecall = { navController.navigate(RecallRoute) },
+            )
+        }
+        composable<CompendiumRoute> { entry ->
+            CompendiumScreen(
+                subjectId = entry.toRoute<CompendiumRoute>().subjectId,
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable<StudyGuideRoute> { entry ->
+            val subjectId = entry.toRoute<StudyGuideRoute>().subjectId
+            StudyGuideScreen(
+                subjectId = subjectId,
+                onBack = { navController.popBackStack() },
+                onOpenCompendium = {
+                    navController.navigate(CompendiumRoute(subjectId)) { popUpTo<StudyGuideRoute> { inclusive = true } }
+                },
             )
         }
         composable<SettingsRoute> {

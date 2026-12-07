@@ -1,6 +1,7 @@
 package com.aranguriapps.learnwall.domain.recall
 
 import com.aranguriapps.learnwall.domain.model.Entry
+import com.aranguriapps.learnwall.domain.model.Review
 import com.aranguriapps.learnwall.domain.model.ReviewResult
 import com.aranguriapps.learnwall.domain.model.Subject
 import com.aranguriapps.learnwall.domain.repository.EntryRepository
@@ -21,6 +22,7 @@ data class RecallCard(
 
 data class RecallQueue(
     val cards: List<RecallCard>,
+    val reviews: List<Review>,
     val reviewedToday: Int,
     val rememberedToday: Int,
 )
@@ -69,6 +71,7 @@ class RecallQueueLoader(
         return Result.success(
             RecallQueue(
                 cards = cards,
+                reviews = reviews,
                 reviewedToday = todays.size,
                 rememberedToday = todays.count { it.result == ReviewResult.Remembered },
             ),

@@ -39,4 +39,15 @@ class EntryRepositoryImpl(
                 }.decodeList<EntryDto>()
                 .map { it.toDomain() }
         }
+
+    override suspend fun getSubjectEntries(subjectId: String): Result<List<Entry>> =
+        runCatchingDomain {
+            client
+                .from(ENTRIES)
+                .select {
+                    filter { eq("subject_id", subjectId) }
+                    order("created_at", Order.ASCENDING)
+                }.decodeList<EntryDto>()
+                .map { it.toDomain() }
+        }
 }

@@ -1,0 +1,17 @@
+package com.aranguriapps.learnwall.ui.navigation
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object SplashRoute
+
+@Serializable
+data object WelcomeRoute
+
+@Serializable
+data class AuthRoute(
+    val signUp: Boolean,
+)
+
+@Serializable
+data object HomeRoute

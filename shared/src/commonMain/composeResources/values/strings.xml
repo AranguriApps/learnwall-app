@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">LearnWall</string>
+    <string name="app_tagline">Learn a little, every day</string>
+
+    <string name="action_try_again">Try again</string>
+    <string name="action_back">Back</string>
+    <string name="action_continue">Continue</string>
+
+    <string name="error_network">No connection. Check your internet and try again.</string>
+    <string name="error_invalid_credentials">Wrong email or password.</string>
+    <string name="error_email_registered">This email is already registered. Try signing in.</string>
+    <string name="error_rate_limited">Too many attempts. Wait a minute and try again.</string>
+    <string name="error_unauthorized">Your session expired. Please sign in again.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <string name="welcome_title_1">Learn a little, every day.</string>
+    <string name="welcome_body_1">Write what you learned today in two minutes. Small daily steps beat all-nighters.</string>
+    <string name="welcome_title_2">Your notes become a study guide.</string>
+    <string name="welcome_body_2">When the exam comes, LearnWall turns everything you logged into a summary and a quiz.</string>
+    <string name="welcome_title_3">Grow together.</string>
+    <string name="welcome_body_3">Follow classmates, keep your streak alive and climb your country\'s leaderboard.</string>
+    <string name="welcome_get_started">Get started</string>
+    <string name="welcome_have_account">I already have an account</string>
+
+    <string name="auth_sign_up_title">Create your account</string>
+    <string name="auth_sign_in_title">Welcome back</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_show_password">Show password</string>
+    <string name="auth_hide_password">Hide password</string>
+    <string name="auth_email_invalid">Enter a valid email address.</string>
+    <string name="auth_password_too_short">Use at least %1$d characters.</string>
+    <string name="auth_sign_up">Sign up</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_switch_to_sign_in">Already have an account? Sign in</string>
+    <string name="auth_switch_to_sign_up">New here? Create an account</string>
+
+    <string name="home_signed_in">You\'re signed in.</string>
+    <string name="action_sign_out">Sign out</string>
+</resources>

@@ -37,4 +37,24 @@
 
     <string name="home_signed_in">You\'re signed in.</string>
     <string name="action_sign_out">Sign out</string>
+
+    <string name="profile_title">Create your profile</string>
+    <string name="profile_subtitle">This is how classmates will find you.</string>
+    <string name="profile_display_name">Display name</string>
+    <string name="profile_username">Username</string>
+    <string name="profile_username_checking">Checking availability…</string>
+    <string name="profile_username_available">Available</string>
+    <string name="profile_username_taken">That username is taken.</string>
+    <string name="profile_username_too_short">Use at least 3 characters.</string>
+    <string name="profile_username_too_long">Use at most 20 characters.</string>
+    <string name="profile_username_invalid">Only lowercase letters, numbers and _.</string>
+    <string name="profile_username_check_failed">Couldn't check availability.</string>
+    <string name="profile_country">Country</string>
+    <string name="profile_country_choose">Choose your country</string>
+    <string name="profile_country_search">Search countries</string>
+    <string name="profile_university">University (optional)</string>
+    <string name="profile_avatar_color">Avatar color</string>
+    <string name="profile_avatar_color_option">Color %1$d</string>
+    <string name="profile_loading_error">We couldn't load your profile.</string>
+    <string name="action_close">Close</string>
 </resources>

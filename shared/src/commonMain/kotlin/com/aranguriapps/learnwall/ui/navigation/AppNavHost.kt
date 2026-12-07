@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.aranguriapps.learnwall.ui.screens.auth.AuthScreen
 import com.aranguriapps.learnwall.ui.screens.home.HomeScreen
+import com.aranguriapps.learnwall.ui.screens.onboarding.CreateProfileScreen
 import com.aranguriapps.learnwall.ui.screens.splash.SplashDestination
 import com.aranguriapps.learnwall.ui.screens.splash.SplashScreen
 import com.aranguriapps.learnwall.ui.screens.welcome.WelcomeScreen
@@ -25,6 +26,7 @@ fun AppNavHost(
                     val route: Any =
                         when (destination) {
                             SplashDestination.Welcome -> WelcomeRoute
+                            SplashDestination.CreateProfile -> CreateProfileRoute
                             SplashDestination.Home -> HomeRoute
                         }
                     navController.replaceAll(route)
@@ -44,6 +46,9 @@ fun AppNavHost(
                 onSignedIn = { navController.replaceAll(SplashRoute) },
                 onBack = { navController.popBackStack() },
             )
+        }
+        composable<CreateProfileRoute> {
+            CreateProfileScreen(onContinue = { navController.replaceAll(SplashRoute) })
         }
         composable<HomeRoute> {
             HomeScreen(onSignedOut = { navController.replaceAll(WelcomeRoute) })

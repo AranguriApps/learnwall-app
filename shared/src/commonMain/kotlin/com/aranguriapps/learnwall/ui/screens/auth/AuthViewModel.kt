@@ -14,11 +14,20 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/** Credentials of the public demo account; blank values disable the demo shortcut. */
+data class DemoCredentials(
+    val email: String,
+    val password: String,
+) {
+    val isAvailable: Boolean get() = email.isNotBlank() && password.isNotBlank()
+}
+
 class AuthViewModel(
     isSignUp: Boolean,
     private val authRepository: AuthRepository,
+    private val demoCredentials: DemoCredentials,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(AuthUiState(isSignUp = isSignUp))
+    private val _state = MutableStateFlow(AuthUiState(isSignUp = isSignUp, demoAvailable = demoCredentials.isAvailable))
     val state: StateFlow<AuthUiState> = _state.asStateFlow()
 
     private val _effects = Channel<AuthEffect>(Channel.BUFFERED)
@@ -31,7 +40,16 @@ class AuthViewModel(
             AuthUiEvent.TogglePasswordVisibility -> _state.update { it.copy(passwordVisible = !it.passwordVisible) }
             AuthUiEvent.ToggleMode -> _state.update { it.copy(isSignUp = !it.isSignUp, error = null) }
             AuthUiEvent.Submit -> submit()
+            AuthUiEvent.UseDemoAccount -> useDemoAccount()
         }
+    }
+
+    private fun useDemoAccount() {
+        if (!demoCredentials.isAvailable) return
+        _state.update {
+            it.copy(isSignUp = false, email = demoCredentials.email, password = demoCredentials.password, error = null)
+        }
+        submit()
     }
 
     private fun submit() {

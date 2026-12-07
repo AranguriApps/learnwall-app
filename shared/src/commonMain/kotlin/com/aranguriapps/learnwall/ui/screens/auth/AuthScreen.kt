@@ -53,6 +53,7 @@ import learnwall.shared.generated.resources.auth_sign_up
 import learnwall.shared.generated.resources.auth_sign_up_title
 import learnwall.shared.generated.resources.auth_switch_to_sign_in
 import learnwall.shared.generated.resources.auth_switch_to_sign_up
+import learnwall.shared.generated.resources.auth_try_demo
 import learnwall.shared.generated.resources.ic_arrow_back
 import learnwall.shared.generated.resources.ic_visibility
 import learnwall.shared.generated.resources.ic_visibility_off
@@ -181,6 +182,11 @@ private fun AuthContent(
                 onClick = { onEvent(AuthUiEvent.Submit) },
                 loading = state.isSubmitting,
             )
+            if (state.demoAvailable) {
+                TextButton(onClick = { onEvent(AuthUiEvent.UseDemoAccount) }) {
+                    Text(stringResource(Res.string.auth_try_demo))
+                }
+            }
             TextButton(onClick = { onEvent(AuthUiEvent.ToggleMode) }) {
                 Text(
                     stringResource(

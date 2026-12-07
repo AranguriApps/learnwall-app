@@ -11,6 +11,7 @@ data class AuthUiState(
     val showValidation: Boolean = false,
     val isSubmitting: Boolean = false,
     val error: UiError? = null,
+    val demoAvailable: Boolean = false,
 ) {
     val emailInvalid: Boolean get() = showValidation && !CredentialsValidator.isValidEmail(email)
     val passwordInvalid: Boolean get() = showValidation && !CredentialsValidator.isValidPassword(password)
@@ -30,6 +31,8 @@ sealed interface AuthUiEvent {
     data object ToggleMode : AuthUiEvent
 
     data object Submit : AuthUiEvent
+
+    data object UseDemoAccount : AuthUiEvent
 }
 
 sealed interface AuthEffect {

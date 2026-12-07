@@ -1,35 +1,48 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# LearnWall — Learn a little, every day
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+[![CI](https://github.com/AranguriApps/learnwall-app/actions/workflows/ci.yml/badge.svg)](https://github.com/AranguriApps/learnwall-app/actions/workflows/ci.yml)
+![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
+![Desktop](https://img.shields.io/badge/Desktop-JVM-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+LearnWall is a social learning journal for students. Write a short note about what you learned today,
+keep your streak alive, recall older notes with spaced repetition and climb the leaderboard with classmates.
 
-### Running the apps
+## The story
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## Features
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## Judge's walkthrough
 
-### Running tests
+## How to run
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+Requirements: JDK 17, Android Studio with the Kotlin Multiplatform plugin, Xcode for iOS.
+No backend setup is needed: the app points to a deployed Supabase project and the publishable key is public by design
+(data is protected by row level security).
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :shared:jvmTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+- **Android:** `./gradlew :androidApp:installDebug` or Run in Android Studio.
+- **iOS:** open `iosApp/iosApp.xcodeproj` in Xcode, pick a simulator and Run.
+- **Desktop:** `./gradlew :desktopApp:run`.
 
----
+## Architecture
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Code sharing
+
+## Backend
+
+The schema, row level security policies and RPC functions live in [`supabase/migrations`](supabase/migrations).
+To use your own project: copy `.env.example` to `.env.local`, then `supabase link --project-ref <ref>` and `supabase db push`.
+
+## Testing & quality
+
+```bash
+./gradlew spotlessCheck allTests
+```
+
+## Roadmap
+
+## License
+
+[MIT](LICENSE)

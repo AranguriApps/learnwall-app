@@ -89,7 +89,7 @@ begin
           conf := case when u.is_judge and n = 1 and subj.name = 'Operating Systems' then 2 + floor(random() * 2)::int
                        else 2 + floor(random() * 4)::int end;
           insert into public.entries (user_id, subject_id, entry_date, created_at, content, open_question, confidence, visibility)
-          values (u.id, sid, d, (d + time '08:00' + (random() * interval '14 hours')) at time zone u.tz,
+          values (u.id, sid, d, least((d + time '08:00' + (random() * interval '14 hours')) at time zone u.tz, now() - random() * interval '3 hours'),
             sn.content, sn.open_question, conf,
             (case when random() < 0.1 then 'private' else 'public' end)::public.entry_visibility)
           returning id into eid;

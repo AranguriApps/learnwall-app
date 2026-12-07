@@ -45,6 +45,7 @@ import com.aranguriapps.learnwall.ui.components.ExamCountdownCard
 import com.aranguriapps.learnwall.ui.components.FloatingPoints
 import com.aranguriapps.learnwall.ui.components.LearnWallButton
 import com.aranguriapps.learnwall.ui.components.PointsChip
+import com.aranguriapps.learnwall.ui.components.PopIn
 import com.aranguriapps.learnwall.ui.components.Skeleton
 import com.aranguriapps.learnwall.ui.components.SkeletonCard
 import com.aranguriapps.learnwall.ui.components.StreakChip
@@ -53,6 +54,7 @@ import com.aranguriapps.learnwall.ui.components.WeekStrip
 import com.aranguriapps.learnwall.ui.screens.entry.NewEntrySheet
 import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
 import com.aranguriapps.learnwall.ui.theme.Spacing
+import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalDate
 import learnwall.shared.generated.resources.Res
 import learnwall.shared.generated.resources.action_try_again
@@ -141,6 +143,9 @@ private fun TodayContent(
     }
 }
 
+private const val INTRO_MS = 1200L
+private const val STAGGER_MS = 70L
+
 @Composable
 private fun LoadedToday(
     state: TodayUiState.Content,
@@ -156,6 +161,11 @@ private fun LoadedToday(
     var celebrationSpec by remember { mutableStateOf<CelebrationSpec?>(null) }
     var pendingPoints by remember { mutableStateOf<Int?>(null) }
     var pulseKey by remember { mutableStateOf<Int?>(null) }
+    var introDone by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(INTRO_MS)
+        introDone = true
+    }
     LaunchedEffect(state.celebration) {
         val celebration = state.celebration ?: return@LaunchedEffect
         currentOnEvent(TodayUiEvent.CelebrationShown)
@@ -191,22 +201,30 @@ private fun LoadedToday(
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
             item {
-                TodayHeader(
-                    content = content,
-                    floatingPoints = floatingPoints,
-                    pulseKey = pulseKey,
-                    onFloatingFinish = { floatingPoints = null },
-                )
+                PopIn(enabled = !introDone) {
+                    TodayHeader(
+                        content = content,
+                        floatingPoints = floatingPoints,
+                        pulseKey = pulseKey,
+                        onFloatingFinish = { floatingPoints = null },
+                    )
+                }
             }
             item {
-                DayStatusCard(
-                    status = content.status,
-                    streak = content.streak,
-                    onLogClick = { onEvent(TodayUiEvent.OpenNewEntry) },
-                )
+                PopIn(enabled = !introDone, delayMillis = STAGGER_MS) {
+                    DayStatusCard(
+                        status = content.status,
+                        streak = content.streak,
+                        onLogClick = { onEvent(TodayUiEvent.OpenNewEntry) },
+                    )
+                }
             }
-            item { RecallCard(recall = content.recall, onStartRecall = onStartRecall) }
-            item { WeekStrip(days = content.week) }
+            item {
+                PopIn(enabled = !introDone, delayMillis = STAGGER_MS * 2) {
+                    RecallCard(recall = content.recall, onStartRecall = onStartRecall)
+                }
+            }
+            item { PopIn(enabled = !introDone, delayMillis = STAGGER_MS * 3) { WeekStrip(days = content.week) } }
             if (content.exams.isNotEmpty()) {
                 item { SectionTitle(stringResource(Res.string.today_exams)) }
                 item {

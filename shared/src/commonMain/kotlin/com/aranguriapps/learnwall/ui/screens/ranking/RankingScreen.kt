@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +53,7 @@ import com.aranguriapps.learnwall.ui.components.EmptyState
 import com.aranguriapps.learnwall.ui.components.ErrorState
 import com.aranguriapps.learnwall.ui.components.LeaderboardRow
 import com.aranguriapps.learnwall.ui.components.Podium
+import com.aranguriapps.learnwall.ui.components.PopIn
 import com.aranguriapps.learnwall.ui.components.Skeleton
 import com.aranguriapps.learnwall.ui.components.flagEmoji
 import com.aranguriapps.learnwall.ui.screens.feed.ScreenHeader
@@ -61,6 +63,7 @@ import com.aranguriapps.learnwall.ui.theme.PillShape
 import com.aranguriapps.learnwall.ui.theme.Spacing
 import com.aranguriapps.learnwall.ui.theme.amberContainer
 import com.aranguriapps.learnwall.ui.theme.onAmberContainer
+import kotlinx.coroutines.delay
 import learnwall.shared.generated.resources.Res
 import learnwall.shared.generated.resources.celebration_first_country
 import learnwall.shared.generated.resources.celebration_first_global
@@ -93,6 +96,9 @@ fun RankingScreen(
 }
 
 private const val PODIUM_RANKS = 3
+private const val RANK_STAGGER_MS = 45L
+private const val RANK_STAGGER_ROWS = 10
+private const val RANK_INTRO_MS = 900L
 
 @Composable
 private fun RankingContent(
@@ -106,6 +112,12 @@ private fun RankingContent(
     var celebration by remember { mutableStateOf<CelebrationSpec?>(null) }
     var podiumBurst by remember { mutableStateOf<Pair<Boolean, LeaderboardPeriod>?>(null) }
     val myRank = state.me?.rank?.takeIf { !state.isLoading }
+    var introView by remember { mutableStateOf<Pair<Boolean, LeaderboardPeriod>?>(null) }
+    LaunchedEffect(state.countryScope, state.period, state.isLoading) {
+        if (state.isLoading) return@LaunchedEffect
+        delay(RANK_INTRO_MS)
+        introView = state.countryScope to state.period
+    }
     val countryName = state.myCountry?.let { CountryCatalog.find(it)?.name ?: it }
     LaunchedEffect(myRank, state.countryScope, state.period) {
         val view = state.countryScope to state.period
@@ -168,12 +180,20 @@ private fun RankingContent(
                                     modifier = Modifier.padding(bottom = Spacing.lg),
                                 )
                             }
-                            items(state.rest, key = { it.author.id }) { entry ->
-                                LeaderboardRow(
-                                    entry = entry,
-                                    isMe = entry.author.id == state.myId,
-                                    onClick = { onPersonClick(entry.author.username) },
-                                )
+                            itemsIndexed(
+                                state.rest,
+                                key = { _, entry -> "${state.countryScope}-${state.period}-${entry.author.id}" },
+                            ) { index, entry ->
+                                PopIn(
+                                    enabled = introView != (state.countryScope to state.period),
+                                    delayMillis = RANK_STAGGER_MS * index.coerceAtMost(RANK_STAGGER_ROWS),
+                                ) {
+                                    LeaderboardRow(
+                                        entry = entry,
+                                        isMe = entry.author.id == state.myId,
+                                        onClick = { onPersonClick(entry.author.username) },
+                                    )
+                                }
                             }
                         }
                     }

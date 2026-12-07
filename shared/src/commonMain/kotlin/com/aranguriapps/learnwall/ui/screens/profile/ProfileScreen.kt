@@ -2,6 +2,7 @@ package com.aranguriapps.learnwall.ui.screens.profile
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -29,6 +31,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -47,6 +51,7 @@ import com.aranguriapps.learnwall.ui.components.ErrorState
 import com.aranguriapps.learnwall.ui.components.FollowButton
 import com.aranguriapps.learnwall.ui.components.SkeletonCard
 import com.aranguriapps.learnwall.ui.components.StatTile
+import com.aranguriapps.learnwall.ui.components.rememberCountUp
 import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
 import com.aranguriapps.learnwall.ui.theme.Spacing
 import com.aranguriapps.learnwall.ui.theme.paletteColor
@@ -78,6 +83,7 @@ import org.koin.core.parameter.parametersOf
 import kotlin.time.Clock
 
 private const val LOAD_MORE_THRESHOLD = 3
+private val HEADER_BAND_HEIGHT = 112.dp
 
 /** Own profile when [username] is null (with settings), someone else's otherwise (with follow and back). */
 @Composable
@@ -274,49 +280,67 @@ private fun ProfileHeader(
     modifier: Modifier = Modifier,
 ) {
     val author = profile.author
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
-        Avatar(
-            name = author.displayName,
-            colorIndex = author.avatarColor,
-            size = 88.dp,
-            textStyle = MaterialTheme.typography.headlineSmall,
+    val accent = paletteColor(author.avatarColor)
+    val country = CountryCatalog.find(author.countryCode)?.name
+    val location = listOfNotNull(country, profile.university).joinToString(" · ")
+    Box(modifier = modifier.fillMaxWidth()) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(HEADER_BAND_HEIGHT)
+                .clip(MaterialTheme.shapes.extraLarge)
+                .background(
+                    Brush.verticalGradient(listOf(accent.copy(alpha = 0.42f), accent.copy(alpha = 0.06f))),
+                ),
         )
-        Text(
-            author.displayName,
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = Spacing.sm),
-        )
-        Text(
-            "@${author.username}",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            CountryFlag(author.countryCode)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(top = HEADER_BAND_HEIGHT - 48.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+        ) {
+            Avatar(
+                name = author.displayName,
+                colorIndex = author.avatarColor,
+                size = 96.dp,
+                textStyle = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.border(4.dp, MaterialTheme.colorScheme.background, CircleShape),
+            )
             Text(
-                listOfNotNull(CountryCatalog.find(author.countryCode)?.name, profile.university).joinToString(" · "),
+                author.displayName,
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(top = Spacing.sm),
+            )
+            Text(
+                "@${author.username}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-        Text(
-            "${stringResource(
-                Res.string.followers_count,
-                profile.followers,
-            )} · ${stringResource(Res.string.following_count, profile.following)}",
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(top = Spacing.xs),
-        )
-        if (!isMe) {
-            FollowButton(
-                following = profile.isFollowing,
-                onClick = onFollowClick,
-                modifier = Modifier.padding(top = Spacing.sm).widthIn(min = 140.dp),
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
+                CountryFlag(author.countryCode)
+                Text(
+                    location,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                "${stringResource(
+                    Res.string.followers_count,
+                    profile.followers,
+                )} · ${stringResource(Res.string.following_count, profile.following)}",
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(top = Spacing.xs),
             )
+            if (!isMe) {
+                FollowButton(
+                    following = profile.isFollowing,
+                    onClick = onFollowClick,
+                    modifier = Modifier.padding(top = Spacing.sm).widthIn(min = 140.dp),
+                )
+            }
         }
     }
 }
@@ -328,21 +352,21 @@ private fun StatsRow(
 ) {
     Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         StatTile(
-            value = stats.score.formatThousands(),
+            value = rememberCountUp(stats.score).formatThousands(),
             label = stringResource(Res.string.profile_points),
             icon = Res.drawable.ic_auto_awesome,
             tint = MaterialTheme.colorScheme.secondary,
             modifier = Modifier.weight(1f),
         )
         StatTile(
-            value = stats.currentStreak.toString(),
+            value = rememberCountUp(stats.currentStreak).toString(),
             label = stringResource(Res.string.profile_streak),
             icon = Res.drawable.ic_local_fire_department_filled,
             tint = if (stats.loggedToday) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outline,
             modifier = Modifier.weight(1f),
         )
         StatTile(
-            value = stats.activeDays.toString(),
+            value = rememberCountUp(stats.activeDays).toString(),
             label = stringResource(Res.string.profile_active_days),
             icon = Res.drawable.ic_check_circle_filled,
             tint = MaterialTheme.colorScheme.primary,

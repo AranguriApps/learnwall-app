@@ -17,15 +17,20 @@ import kotlinx.coroutines.delay
 private const val POP_FROM = 0.85f
 private const val RISE_PX = 40f
 
-/** Fades, scales and lifts [content] into place the first time it is shown, after [delayMillis]. */
+/**
+ * Fades, scales and lifts [content] into place the first time it is shown, after [delayMillis].
+ * When [enabled] is false the content shows at once, which keeps list items from replaying it on scroll.
+ */
 @Composable
 fun PopIn(
     modifier: Modifier = Modifier,
     delayMillis: Long = 0L,
+    enabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val progress = remember { Animatable(0f) }
+    val progress = remember { Animatable(if (enabled) 0f else 1f) }
     LaunchedEffect(Unit) {
+        if (!enabled) return@LaunchedEffect
         delay(delayMillis)
         progress.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow))
     }

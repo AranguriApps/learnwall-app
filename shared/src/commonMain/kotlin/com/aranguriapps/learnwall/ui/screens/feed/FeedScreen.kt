@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,8 +28,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -42,9 +45,11 @@ import com.aranguriapps.learnwall.ui.components.EntryCard
 import com.aranguriapps.learnwall.ui.components.ErrorState
 import com.aranguriapps.learnwall.ui.components.FollowButton
 import com.aranguriapps.learnwall.ui.components.PersonRow
+import com.aranguriapps.learnwall.ui.components.PopIn
 import com.aranguriapps.learnwall.ui.components.SkeletonCard
 import com.aranguriapps.learnwall.ui.theme.LearnWallTheme
 import com.aranguriapps.learnwall.ui.theme.Spacing
+import kotlinx.coroutines.delay
 import learnwall.shared.generated.resources.Res
 import learnwall.shared.generated.resources.feed_empty_body
 import learnwall.shared.generated.resources.feed_empty_title
@@ -102,6 +107,9 @@ fun ScreenHeader(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+private const val FEED_INTRO_MS = 1000L
+private const val FEED_STAGGER_MS = 80L
+
 @Composable
 private fun FeedContent(
     state: FeedUiState,
@@ -112,6 +120,12 @@ private fun FeedContent(
 ) {
     val listState = rememberLazyListState()
     val currentOnEvent by rememberUpdatedState(onEvent)
+    var introDone by remember { mutableStateOf(false) }
+    LaunchedEffect(state.items.isNotEmpty()) {
+        if (state.items.isEmpty()) return@LaunchedEffect
+        delay(FEED_INTRO_MS)
+        introDone = true
+    }
     val nearEnd by remember {
         derivedStateOf {
             val last =
@@ -167,13 +181,18 @@ private fun FeedContent(
                                 )
                             }
                         }
-                        items(state.items, key = { it.entryId }) { item ->
-                            EntryCard(
-                                item = item,
-                                onAuthorClick = { onPersonClick(item.author.username) },
-                                onReactClick = { onEvent(FeedUiEvent.ToggleReaction(item.entryId)) },
+                        itemsIndexed(state.items, key = { _, item -> item.entryId }) { index, item ->
+                            PopIn(
+                                enabled = !introDone,
+                                delayMillis = FEED_STAGGER_MS * index,
                                 modifier = Modifier.animateItem(),
-                            )
+                            ) {
+                                EntryCard(
+                                    item = item,
+                                    onAuthorClick = { onPersonClick(item.author.username) },
+                                    onReactClick = { onEvent(FeedUiEvent.ToggleReaction(item.entryId)) },
+                                )
+                            }
                         }
                         item { FeedFooter(state = state, onRetry = { onEvent(FeedUiEvent.LoadMore) }) }
                     }

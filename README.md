@@ -72,7 +72,7 @@ About five minutes, on any target. The demo account is shared, so you may see ch
 
 1. **Sign in.** Tap *I already have an account → Try the demo account*: it signs in with
    `demo@learnwall.study` / `learnwall-demo`.
-2. **Today.** Lucía has a 13-day streak at risk: she has not logged today. Scroll down to see the week strip and the
+2. **Today.** Jonathan has a streak at risk: he has not logged today. Scroll down to see the week strip and the
    exam readiness rings on *Upcoming exams*.
 3. **Daily recall.** Tap *Start recall*. For each card, try to remember, tap *Reveal*, then *Remembered* or *Forgot*.
    The summary shows the points earned and what comes back tomorrow.
@@ -83,7 +83,7 @@ About five minutes, on any target. The demo account is shared, so you may see ch
 6. **Compendium.** Tap *Compendium*: notes by week, open questions with checkboxes, *Copy as Markdown*.
 7. **Study guide.** Go back to Today, open *Databases* and tap *Generate study guide* to see a guide generated earlier.
    Try the flashcard quiz. Tap *Regenerate* to build a fresh one with AI.
-8. **Feed.** Notes from the people Lucía follows. Tap 💡 to react, tap an author to open their profile and follow them.
+8. **Feed.** Notes from the people Jonathan follows. Tap 💡 to react, tap an author to open their profile and follow them.
 9. **Ranking.** Switch between *Global* and *Argentina*, *This week* and *All time*. Tap anyone to open their profile.
 10. **Profile.** Stats, the 16-week activity heatmap (tap a cell) and the learning wall filtered by subject.
 11. **Another platform.** Sign in with the same account on Desktop or iOS: everything is in sync, and on a wide window

@@ -1,7 +1,9 @@
 -- Demo data for LearnWall. Run once against a project with the migrations applied:
 --   supabase db query --linked -f supabase/seed/demo_seed.sql
 -- It is idempotent: demo users are deleted (cascade) and recreated.
--- Judges sign in with demo@learnwall.study / learnwall-demo. Bot accounts get random passwords.
+-- Judges sign in with demo@learnwall.study / learnwall-demo. test@learnwall.study / learnwall-test is a second
+-- account with the same kind of history, for manual testing without touching the judges' account.
+-- Bot accounts get random passwords.
 
 do $$
 declare
@@ -27,7 +29,8 @@ begin
   ) on commit drop;
 
   insert into seed_users values
-  (gen_random_uuid(), 'demo@learnwall.study', 'lucia_learns', 'Lucía Fernández', 'AR', 'Universidad de Buenos Aires', 'America/Argentina/Buenos_Aires', 0, 0.78, array['Operating Systems', 'Databases', 'Kotlin Coroutines'], true),
+  (gen_random_uuid(), 'demo@learnwall.study', 'joni_aranguri', 'Jonathan Aranguri', 'AR', 'Universidad Nacional de La Matanza', 'America/Argentina/Buenos_Aires', 0, 0.78, array['Operating Systems', 'Databases', 'Kotlin Coroutines'], true),
+  (gen_random_uuid(), 'test@learnwall.study', 'martu_learns', 'Martina López', 'AR', 'Universidad Nacional de La Matanza', 'America/Argentina/Buenos_Aires', 6, 0.80, array['Operating Systems', 'Databases', 'Discrete Math'], true),
   (gen_random_uuid(), 'mateo@learnwall.study', 'mateo_dev', 'Mateo Gómez', 'AR', 'UTN Buenos Aires', 'America/Argentina/Buenos_Aires', 1, 0.93, array['Operating Systems', 'Computer Networks'], false),
   (gen_random_uuid(), 'sofia@learnwall.study', 'sofi_codes', 'Sofía Romero', 'AR', 'Universidad Nacional de Córdoba', 'America/Argentina/Cordoba', 6, 0.90, array['Linear Algebra', 'Algorithms', 'English B2'], false),
   (gen_random_uuid(), 'tomas@learnwall.study', 'tomi_byte', 'Tomás Díaz', 'AR', 'Universidad Nacional de La Plata', 'America/Argentina/Buenos_Aires', 3, 0.40, array['Databases', 'Discrete Math'], false),
@@ -50,7 +53,9 @@ begin
       raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
       confirmation_token, recovery_token, email_change_token_new, email_change)
     values ('00000000-0000-0000-0000-000000000000', u.id, 'authenticated', 'authenticated', u.email,
-      extensions.crypt(case when u.is_judge then 'learnwall-demo' else gen_random_uuid()::text end, extensions.gen_salt('bf')),
+      extensions.crypt(case u.email when 'demo@learnwall.study' then 'learnwall-demo'
+                                   when 'test@learnwall.study' then 'learnwall-test'
+                                   else gen_random_uuid()::text end, extensions.gen_salt('bf')),
       now(), '{"provider":"email","providers":["email"]}', '{}',
       joined::timestamptz, joined::timestamptz, '', '', '', '');
     insert into auth.identities (id, user_id, identity_data, provider, provider_id, last_sign_in_at, created_at, updated_at)
